@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { botaoMini } from '../../ui/classes';
+import { BotaoIcone } from '../../ui/Icones';
 import { COR_PADRAO } from './cores';
 import Colapsavel from '../../ui/Colapsavel';
 import { atualizarConteudo, listarConteudos, removerConteudo } from '../../services/conteudoService';
@@ -116,12 +117,23 @@ export default function ListaConteudos({ disciplinaId, versao = 0, cor = COR_PAD
                   {c.name}
                 </span>
                 <span className="flex shrink-0 gap-1 animate-fade-in">
-                  <button key="editar" type="button" onClick={() => comecarEdicao(c)} className={`${botaoMini} text-brand hover:bg-slate-200`}>
-                    Editar
-                  </button>
-                  <button key="excluir" type="button" onClick={() => excluir(c)} disabled={salvando} className={`${botaoMini} text-slate-600 hover:bg-slate-200`}>
-                    Excluir
-                  </button>
+                  <BotaoIcone
+                    key="editar"
+                    tipo="editar"
+                    rotulo={`Editar "${c.name}"`}
+                    dica="Editar título"
+                    onClick={() => comecarEdicao(c)}
+                    className="h-8 w-8"
+                  />
+                  <BotaoIcone
+                    key="excluir"
+                    tipo="excluir"
+                    rotulo={`Excluir "${c.name}"`}
+                    dica="Excluir conteúdo"
+                    onClick={() => excluir(c)}
+                    disabled={salvando}
+                    className="h-8 w-8"
+                  />
                 </span>
               </>
             )}

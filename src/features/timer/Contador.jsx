@@ -8,7 +8,7 @@ export default function Contador({ ms }) {
     <p
       role="timer"
       aria-label={`Tempo restante: ${texto}`}
-      className="text-center text-6xl font-bold tabular-nums tracking-tight text-navy sm:text-7xl"
+      className="text-center text-5xl font-bold min-[400px]:text-6xl tabular-nums tracking-tight text-navy sm:text-7xl"
     >
       {texto}
     </p>

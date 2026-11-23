@@ -32,6 +32,8 @@ export default function Calendario({ expandido = false, onMudou }) {
   function irParaData(valor) {
     if (!valor) return;
     setDataIr(valor);
+    // abre a visão Dia: no mês, um dia do mês atual não mudava nada na tela
+    controller.changeView('timeGridDay');
     controller.gotoDate(valor);
   }
 

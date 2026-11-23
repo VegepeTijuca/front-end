@@ -38,7 +38,7 @@ export default function Modal({ titulo, onFechar, children, rodape, largura = 'm
     >
       <div className="max-h-[85vh] overflow-y-auto rounded-3xl bg-white p-6 shadow-xl sm:p-7">
         <div className="mb-4 flex items-start justify-between gap-4">
-          <h2 id={idTitulo} className="text-xl font-bold text-navy">
+          <h2 id={idTitulo} className="min-w-0 break-words text-xl font-bold text-navy">
             {titulo}
           </h2>
           <button

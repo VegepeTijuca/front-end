@@ -1,4 +1,5 @@
-import { botaoPilulaDiscreto, botaoPilulaLink, botaoPilulaPrimario } from '../../ui/classes';
+import { botaoPilulaDiscreto, botaoPilulaPrimario } from '../../ui/classes';
+import { BotaoIcone } from '../../ui/Icones';
 
 // Botões do card: editando, confirmando exclusão ou normal. A key do div troca junto, pros botões não se misturarem.
 export default function AcoesDisciplina({ edicao }) {
@@ -31,24 +32,20 @@ export default function AcoesDisciplina({ edicao }) {
         </>
       ) : (
         <>
-          <button
+          <BotaoIcone
             key="editar"
-            type="button"
+            tipo="editar"
+            rotulo="Editar disciplina"
+            dica="Mudar nome e descrição"
             onClick={edicao.abrirEdicao}
-            title="Mudar nome e descrição"
-            className={botaoPilulaLink}
-          >
-            Editar
-          </button>
-          <button
+          />
+          <BotaoIcone
             key="excluir"
-            type="button"
+            tipo="excluir"
+            rotulo="Excluir disciplina"
+            dica="Apaga a disciplina e os conteúdos dela"
             onClick={edicao.pedirExclusao}
-            title="Apaga a disciplina e os conteúdos dela"
-            className={botaoPilulaDiscreto}
-          >
-            Excluir
-          </button>
+          />
         </>
       )}
     </div>

@@ -13,7 +13,7 @@ export default function Nome() {
         {NOME.letras.map((letra, i) => (
           <span
             key={i}
-            className="grid h-16 w-14 place-items-center rounded-2xl bg-linear-to-b from-accent-light to-accent text-4xl font-extrabold text-white shadow-lg shadow-accent/30 transition hover:-translate-y-2 sm:h-24 sm:w-20 sm:text-6xl"
+            className="grid h-14 w-11 place-items-center rounded-2xl bg-linear-to-b from-accent-light to-accent text-3xl font-extrabold text-white shadow-lg shadow-accent/30 transition hover:-translate-y-2 min-[400px]:h-16 min-[400px]:w-14 min-[400px]:text-4xl sm:h-24 sm:w-20 sm:text-6xl"
           >
             <span className={letra === 'Ʌ' ? 'font-bold' : ''}>{letra}</span>
           </span>
