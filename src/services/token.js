@@ -1,38 +1,43 @@
-// Único dado guardado no navegador: o token de login (precisa sobreviver ao F5).
-// O usuário em si NÃO é guardado aqui: é buscado na API.
+import { gravarTexto, lerTexto } from './armazenamento';
+
+// Só o token fica salvo (pra continuar logado depois do F5). O usuário eu busco na API.
 const CHAVE = 'token';
 
-export function lerToken() {
+export const lerToken = () => lerTexto(CHAVE);
+
+// null apaga (logout)
+export const gravarToken = (token) => gravarTexto(CHAVE, token);
+
+// O JWT tem 3 partes separadas por ponto: cabeçalho.dados.assinatura.
+// Só a do meio interessa: é um JSON escrito em base64. Devolve null se o formato estiver errado.
+function dadosDoToken(token) {
   try {
-    return localStorage.getItem(CHAVE);
+    // JWT usa - e _ no lugar de + e /; troca de volta pro atob() entender
+    const meio = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
+    return JSON.parse(atob(meio));
   } catch {
     return null;
   }
 }
 
-export function gravarToken(token) {
-  try {
-    if (token) localStorage.setItem(CHAVE, token);
-    else localStorage.removeItem(CHAVE);
-  } catch {
-    /* sem localStorage: o login vale só até recarregar */
-  }
+// "exp" é a validade em segundos. Sem ela, não considero vencido (o servidor responde 401 se for)
+export function tokenExpirado(token = lerToken()) {
+  const exp = dadosDoToken(token)?.exp;
+  return typeof exp === 'number' && exp * 1000 <= Date.now();
 }
 
-// Lê o id do usuário de dentro do JWT (campos comuns: id, userId, sub).
+// Devolve o token se ainda vale; se venceu, apaga e devolve null
+export function lerTokenValido() {
+  const token = lerToken();
+  if (token && tokenExpirado(token)) {
+    gravarToken(null);
+    return null;
+  }
+  return token;
+}
+
+// Id do usuário dentro do token (cada backend usa um nome: id, userId ou sub)
 export function idDoToken(token = lerToken()) {
-  if (!token) return null;
-  try {
-    const parte = token.split('.')[1].replace(/-/g, '+').replace(/_/g, '/');
-    const json = decodeURIComponent(
-      atob(parte)
-        .split('')
-        .map((c) => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'))
-        .join('')
-    );
-    const p = JSON.parse(json);
-    return p.id ?? p.userId ?? p.sub ?? null;
-  } catch {
-    return null;
-  }
+  const dados = dadosDoToken(token);
+  return dados?.id ?? dados?.userId ?? dados?.sub ?? null;
 }

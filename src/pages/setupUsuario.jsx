@@ -1,6 +1,6 @@
-import FormSetupUsuario from '../components/FormSetupUsuario';
+import FormSetupUsuario from '../features/auth/FormSetupUsuario';
 
-// A proteção (só logado) vem da <RotaPrivada> no App.jsx.
+// Página /setup-usuario. Só entra logado: quem protege é a RotaPrivada no App.jsx.
 export default function SetupUsuario() {
-    return <FormSetupUsuario />;
+  return <FormSetupUsuario />;
 }

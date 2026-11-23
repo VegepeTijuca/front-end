@@ -4,21 +4,29 @@
 @theme {
   --font-sans: 'Nunito', ui-sans-serif, system-ui, sans-serif;
 
-  /* cores da marca (use bg-brand, text-navy etc. nos próximos componentes) */
+  /* Cores da marca. No JSX: bg-brand, text-navy, border-accent... */
   --color-brand: #004A8F;
   --color-brand-dark: #003B73;
   --color-navy: #00264D;
   --color-page: #F4F6FA;
+  --color-ink: #0A1F4D; /* texto escuro das páginas públicas */
+  --color-accent: #3349D6; /* azul de destaque (início e Sobre) */
+  --color-accent-dark: #2a3dbb;
+  --color-accent-light: #5870f2; /* começo do degradê do accent */
 
-  /* paleta da Tijuca Alimentos (cores tiradas do logotipo; use bg-tj-green, text-tj-orange etc.)
-     significado no app: azul = ação principal, verde = concluído, laranja = hoje/atenção/erro,
-     amarelo = favorito/destaque */
+  /* Avisos e erros */
+  --color-aviso: #A85A00;
+  --color-aviso-bg: #FFF7E6;
+  --color-aviso-borda: #F3D9A6;
+
+  /* Paleta da Tijuca Alimentos (tirada do logotipo). Uso no app:
+     azul = ação principal, verde = concluído, laranja = hoje/atenção/erro, amarelo = destaque */
   --color-tj-blue: #004A8F;
   --color-tj-yellow: #FFE800;
   --color-tj-green: #00A651;
   --color-tj-orange: #F49624;
 
-  /* animações: use como classe, ex.: className="animate-fade-up" */
+  /* Animações. Usa como classe: className="animate-fade-up" */
   --animate-fade-up: fade-up 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.3s ease-out both;
   --animate-pop: pop 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -47,10 +55,95 @@
   }
 }
 
-/* rolagem suave ao navegar por âncoras */
+/* ---------- Modo escuro ----------
+   Só vale dentro do app: o AppLayout põe data-tema="escuro" na raiz. As páginas públicas não têm
+   esse atributo e continuam claras. As telas não mudam: aqui trocamos os VALORES das cores do
+   Tailwind (bg-white, text-slate-500...), que são variáveis. Uma escala cinza invertida. */
+html [data-tema='escuro'] {
+  color-scheme: dark; /* campos de data, rolagem e listas nativas ficam escuros */
+
+  --color-page: #0b1220; /* fundo da página */
+  --color-white: #131c2e; /* cartões e janelas */
+
+  /* escala cinza invertida: 50 é o mais discreto, 900 o mais forte */
+  --color-slate-50: #172136;
+  --color-slate-100: #1d2840;
+  --color-slate-200: #2a3754;
+  --color-slate-300: #3b4a6b;
+  --color-slate-400: #7c8aa8;
+  --color-slate-500: #9aa7c0;
+  --color-slate-600: #b4bfd4;
+  --color-slate-700: #ccd5e5;
+  --color-slate-800: #e0e7f2;
+  --color-slate-900: #f1f5fb;
+
+  /* avisos e erros */
+  --color-aviso: #f2a64d;
+  --color-aviso-bg: #3a2a10;
+  --color-aviso-borda: #6b4a17;
+  --color-red-50: #3b1822;
+  --color-red-600: #f87171;
+  --color-emerald-50: #0f2e24;
+  --color-amber-50: #33260d;
+  --color-amber-800: #fcd34d;
+  --color-yellow-100: #3a3410;
+  --color-yellow-900: #fde68a;
+
+  /* azuis que viram texto ou borda: a versão original some no fundo escuro */
+  --tema-titulo: #e8eefb; /* no lugar de text-navy */
+  --tema-link: #7fb2f0; /* no lugar de text-brand */
+  --tema-borda-destaque: #4d93e0; /* no lugar de border-brand */
+
+  /* o calendário usa o fundo dos cartões, não o preto do tema dele */
+  --fc-monarch-background: var(--color-white);
+  --fc-monarch-popover: var(--color-white);
+}
+
+/* O menu lateral é azul-marinho nos dois temas: volta aos valores originais do Tailwind. */
+[data-tema='escuro'] [data-tema-fixo] {
+  --color-white: #fff;
+  --color-slate-300: oklch(86.9% 0.022 252.894);
+  --color-slate-900: oklch(20.8% 0.042 265.755);
+}
+
+@layer utilities {
+  /* azul das marcas usado como fundo (bg-brand, bg-navy) não muda; só como texto e borda */
+  [data-tema='escuro'] .text-navy { color: var(--tema-titulo); }
+  [data-tema='escuro'] .text-brand { color: var(--tema-link); }
+  [data-tema='escuro'] .border-brand { border-color: var(--tema-borda-destaque); }
+
+  /* texto branco sobre botão colorido continua branco (o --color-white virou cor de cartão) */
+  [data-tema='escuro'] .text-white { color: #fff; }
+  [data-tema='escuro'] .text-white\/70 { color: rgb(255 255 255 / 0.7); }
+
+  /* fundo atrás das janelas: escurece em vez de clarear */
+  [data-tema='escuro'] .backdrop\:bg-slate-900\/40::backdrop { background-color: rgb(0 0 0 / 0.6); }
+}
+
+/* Cursor dos controles: mãozinha no que dá pra clicar, "proibido" no desativado.
+   Por isso os componentes não precisam de cursor-pointer. */
+@layer base {
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  summary,
+  select:not(:disabled),
+  label[for],
+  input:is([type='checkbox'], [type='radio'], [type='date'], [type='time'], [type='submit'], [type='button']):not(:disabled) {
+    cursor: pointer;
+  }
+  button:disabled,
+  input:disabled,
+  select:disabled,
+  textarea:disabled,
+  [aria-disabled='true'] {
+    cursor: not-allowed;
+  }
+}
+
+/* Rolagem suave ao clicar em links de âncora (#recursos etc.) */
 html { scroll-behavior: smooth; }
 
-/* quem prefere menos movimento (configuração do sistema) não vê as animações */
+/* Quem ligou "reduzir movimento" no sistema não vê as animações */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

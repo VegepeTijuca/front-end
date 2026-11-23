@@ -1,7 +1,6 @@
-// Presets do app. Edite aqui para mudar as sugestões.
+// Sugestões prontas. Pra mudar, edita aqui.
 
-// Timers prontos. foco e pausa em minutos. "tempo" = resposta da pergunta "quanto tempo por dia"
-// em que a sugestão combina melhor.
+// Timers prontos (foco e pausa em minutos). "tempo" é a resposta de "quanto tempo por dia" que combina com ele.
 export const TIMERS_SUGERIDOS = [
   { chave: 'rapido', nome: 'Rápido', foco: 15, pausa: 0, descricao: 'Uma tarefa curta, sem pausa.', tempo: 'Até 15 minutos' },
   { chave: 'pomodoro', nome: 'Pomodoro', foco: 25, pausa: 5, descricao: 'O clássico: 25 min de foco e 5 de pausa.', tempo: 'De 15 a 30 minutos' },
@@ -9,7 +8,15 @@ export const TIMERS_SUGERIDOS = [
   { chave: 'longo', nome: 'Sessão longa', foco: 90, pausa: 15, descricao: 'Para estudo profundo ou revisão de prova.', tempo: 'Mais de 1 hora' },
 ];
 
-// Matérias prontas. "combina" lista respostas das preferências que fazem o pacote aparecer primeiro.
+// Horário do primeiro evento de estudo, de acordo com o período do dia escolhido no setup.
+export const HORARIO_POR_PERIODO = {
+  Manhã: '08:00',
+  Tarde: '14:00',
+  Noite: '20:00',
+  Madrugada: '05:00',
+};
+
+// Pacotes de matérias. "combina" lista as respostas do setup que combinam com o pacote.
 export const PACOTES_MATERIAS = [
   {
     chave: 'ensino-medio',

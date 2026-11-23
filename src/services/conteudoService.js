@@ -1,11 +1,11 @@
 import api from './api';
 
-export async function criarConteudos(dados) {
+export async function criarConteudo(dados) {
   const { data } = await api.post('conteudos', dados);
   return data;
 }
 
-export async function getListaConteudos(disciplinaId) {
+export async function listarConteudos(disciplinaId) {
   const { data } = await api.get('conteudos', {
     params: disciplinaId ? { disciplinaId } : {},
   });

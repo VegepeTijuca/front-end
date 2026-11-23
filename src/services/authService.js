@@ -1,15 +1,11 @@
 import api from './api';
 import { gravarToken, idDoToken } from './token';
 
-// POST /login -> { token, user? }. Guarda só o token.
+// POST /login -> { token, user? }. Só o token fica guardado no navegador.
 export async function login(credenciais) {
-
-  console.log('login', credenciais);
-
   const { data } = await api.post('login', credenciais);
   if (!data?.token) throw new Error('A API não devolveu o token no login.');
 
-  console.log('passou');
   gravarToken(data.token);
   return data;
 }
@@ -20,7 +16,7 @@ export async function registrar(dados) {
   return data;
 }
 
-// Usuário logado, sempre vindo da API (nada fica salvo no navegador).
+// Usuário logado, buscado na API a cada vez. O id vem de dentro do token.
 export async function perfil() {
   const id = idDoToken();
   if (id == null) return null;
@@ -28,7 +24,8 @@ export async function perfil() {
   return data?.user ?? data;
 }
 
-export async function listaUsuarios() {
+// GET /users
+export async function listarUsuarios() {
   const { data } = await api.get('users');
   return data;
 }

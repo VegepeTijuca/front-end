@@ -1,87 +1,44 @@
-// Modo visitante: entrar no app sem conta e sem API.
-//
-// Enquanto estiver no modo visitante, os services não chamam a API: leem e gravam os dados
-// no localStorage deste navegador (com alguns dados de exemplo na primeira vez).
-//
-// Para desligar de vez (por exemplo, quando a API estiver no ar), troque para false:
-// o botão some e o modo deixa de funcionar.
+import { apagarPorPrefixo, gravarJson, gravarTexto, lerJson, lerTexto } from './armazenamento';
+import { dataISO } from '../utils/datas';
+
+// Modo visitante: usa o app sem conta, com os dados salvos neste navegador (ver mockApi.js).
+// Troca pra false quando a API estiver no ar: o botão "Entrar sem conta" some.
 export const PERMITIR_VISITANTE = true;
 
-const CHAVE_FLAG = 'classme:visitante';
-const PREFIXO_DADOS = 'classme:local:';
+const CHAVE_FLAG = 'classme:visitante'; // guarda "1" quando está no modo visitante
+const PREFIXO_DADOS = 'classme:local:'; // começo do nome de tudo que o visitante salva
 
 export const USUARIO_VISITANTE = { name: 'Visitante', role: 'Modo visitante' };
 
 export function ehVisitante() {
-  if (!PERMITIR_VISITANTE) return false;
-  try {
-    return localStorage.getItem(CHAVE_FLAG) === '1';
-  } catch {
-    return false;
-  }
+  return PERMITIR_VISITANTE && lerTexto(CHAVE_FLAG) === '1';
 }
 
-export function ativarVisitante() {
-  try {
-    localStorage.setItem(CHAVE_FLAG, '1');
-  } catch {
-    /* sem localStorage: o modo visitante vale só até recarregar */
-  }
-}
+export const ativarVisitante = () => gravarTexto(CHAVE_FLAG, '1');
+export const desativarVisitante = () => gravarTexto(CHAVE_FLAG, null);
 
-export function desativarVisitante() {
-  try {
-    localStorage.removeItem(CHAVE_FLAG);
-  } catch {
-    /* ignora */
-  }
-}
-
-// ---------- armazenamento local ----------
-
-// Lê uma lista/objeto salvo. Se ainda não existe, grava e devolve o valor de "inicial()".
+// Lê o que foi salvo. Se não existe, grava o valor de inicial() e devolve ele
 export function lerLocal(nome, inicial) {
-  try {
-    const salvo = localStorage.getItem(PREFIXO_DADOS + nome);
-    if (salvo !== null) return JSON.parse(salvo);
-  } catch {
-    /* dado corrompido ou sem localStorage: cai no valor inicial */
-  }
+  const salvo = lerJson(PREFIXO_DADOS + nome);
+  if (salvo !== null) return salvo;
+
   const valor = inicial();
   gravarLocal(nome, valor);
   return valor;
 }
 
-export function gravarLocal(nome, valor) {
-  try {
-    localStorage.setItem(PREFIXO_DADOS + nome, JSON.stringify(valor));
-  } catch {
-    /* ignora */
-  }
-}
+export const gravarLocal = (nome, valor) => gravarJson(PREFIXO_DADOS + nome, valor);
 
-// Apaga tudo o que foi salvo localmente (usado no botão de Configurações).
-export function apagarDadosLocais() {
-  try {
-    Object.keys(localStorage)
-      .filter((chave) => chave.startsWith(PREFIXO_DADOS))
-      .forEach((chave) => localStorage.removeItem(chave));
-  } catch {
-    /* ignora */
-  }
-}
+// Apaga tudo do visitante (botão em Configurações)
+export const apagarDadosLocais = () => apagarPorPrefixo(PREFIXO_DADOS);
 
-// ---------- ajudantes para os dados de exemplo ----------
+// Id único pros itens criados aqui: "local-" + hora + contador
+let contador = 0;
+export const novoIdLocal = () => `local-${Date.now().toString(36)}-${++contador}`;
 
-let seq = 0;
-export const novoIdLocal = () => `local-${Date.now().toString(36)}-${++seq}`;
-
-const pad = (n) => String(n).padStart(2, '0');
-
-// 'YYYY-MM-DD' (ou 'YYYY-MM-DDTHH:mm' se passar a hora) de hoje + N dias
+// Hoje + N dias, em 'AAAA-MM-DD' (com hora: 'AAAA-MM-DDTHH:mm')
 export function dataRelativa(dias, hora = '') {
   const d = new Date();
   d.setDate(d.getDate() + dias);
-  const dia = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-  return hora ? `${dia}T${hora}` : dia;
+  return hora ? `${dataISO(d)}T${hora}` : dataISO(d);
 }

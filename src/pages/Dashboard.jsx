@@ -1,40 +1,41 @@
 import { useCallback, useState } from 'react';
-import Calendario from './Calendario';
-import Timer from '../components/Timer';
-import ListaTarefas from '../components/ListaTarefas';
-import ResumoRapido from '../components/ResumoRapido';
-import CabecalhoPagina from '../components/CabecalhoPagina';
+import Calendario from '../features/calendario/Calendario';
+import Timer from '../features/timer/Timer';
+import ListaTarefas from '../features/tarefas/ListaTarefas';
+import ResumoRapido from '../features/tarefas/ResumoRapido';
+import CabecalhoPagina from '../ui/CabecalhoPagina';
 
-// atraso (em ms) para cada bloco entrar um depois do outro
+// Atraso (em ms) pra cada bloco entrar um depois do outro
 const atraso = (ms) => ({ animationDelay: `${ms}ms` });
 
+// Página /dashboard (Visão Geral): resumo do dia, calendário, timer e tarefas.
 export default function Dashboard() {
-    // sobe 1 sempre que algo muda no calendário ou nas tarefas, para o resumo se atualizar
-    const [versao, setVersao] = useState(0);
-    const aoMudar = useCallback(() => setVersao((v) => v + 1), []);
+  // sobe a cada mudança no calendário/tarefas, pro resumo se atualizar
+  const [versao, setVersao] = useState(0);
+  const aoMudar = useCallback(() => setVersao((v) => v + 1), []);
 
-    return (
-        <main className="px-6 py-8 md:px-12">
-            <CabecalhoPagina
-                titulo="Visão Geral"
-                descricao="Seu dia em um só lugar: compromissos, foco e tarefas."
-                ajuda="dashboard"
-            />
+  return (
+    <main className="px-6 py-8 md:px-12">
+      <CabecalhoPagina
+        titulo="Visão Geral"
+        descricao="Seu dia em um só lugar: compromissos, foco e tarefas."
+        ajuda="dashboard"
+      />
 
-            <ResumoRapido versao={versao} />
+      <ResumoRapido versao={versao} />
 
-            <div className="mt-6 grid gap-6 xl:grid-cols-[1.05fr_1fr]">
-                <div className="min-w-0 animate-fade-up" style={atraso(60)}>
-                    <Calendario onMudou={aoMudar} />
-                </div>
-                <div className="animate-fade-up" style={atraso(140)}>
-                    <Timer />
-                </div>
-            </div>
+      <div className="mt-6 grid gap-6 xl:grid-cols-[1.05fr_1fr]">
+        <div className="min-w-0 animate-fade-up" style={atraso(60)}>
+          <Calendario onMudou={aoMudar} />
+        </div>
+        <div className="animate-fade-up" style={atraso(140)}>
+          <Timer />
+        </div>
+      </div>
 
-            <div className="mt-6 animate-fade-up" style={atraso(220)}>
-                <ListaTarefas onMudou={aoMudar} />
-            </div>
-        </main>
-    );
+      <div className="mt-6 animate-fade-up" style={atraso(220)}>
+        <ListaTarefas onMudou={aoMudar} />
+      </div>
+    </main>
+  );
 }

@@ -1,0 +1,88 @@
+import { useState } from 'react';
+import { salvarPreferencias } from '../../services/usuarioService';
+import { aplicarPresets } from '../../services/presetService';
+import { perguntas } from '../../data/perguntas';
+
+// Estado do questionário do setup. As respostas vão pra API de uma vez, na última pergunta.
+export default function useSetupUsuario() {
+  const [perguntaAtual, setPerguntaAtual] = useState(0);
+  const [respostas, setRespostas] = useState({});
+  const [outro, setOutro] = useState('');
+  const [escolhendoOutro, setEscolhendoOutro] = useState(false);
+  const [enviando, setEnviando] = useState(false);
+  const [erro, setErro] = useState('');
+  const [concluido, setConcluido] = useState(false);
+
+  const pergunta = perguntas[perguntaAtual];
+  const ehUltima = perguntaAtual === perguntas.length - 1;
+
+  // se falhar, a tela mostra "Tentar de novo"
+  async function enviar(dados) {
+    setEnviando(true);
+    setErro('');
+    try {
+      await salvarPreferencias(dados);
+      await aplicarPresets(dados); // nunca lança: falha aqui não trava o setup
+      setConcluido(true);
+    } catch {
+      setErro('Não foi possível salvar suas preferências.');
+    } finally {
+      setEnviando(false);
+    }
+  }
+
+  // Guarda a resposta e avança (na última, envia). "extra" leva o texto digitado em "Outro".
+  function responder(valor, extra = {}) {
+    const novas = { ...respostas, [pergunta.id]: valor, ...extra };
+    // trocou de "Outro" pra outra área: descarta o texto antigo
+    if (pergunta.id === 'area' && valor !== 'Outro') delete novas.areaOutro;
+    setRespostas(novas);
+    setEscolhendoOutro(false);
+
+    if (ehUltima) {
+      enviar(novas);
+    } else {
+      setPerguntaAtual((atual) => atual + 1);
+    }
+  }
+
+  // Clicou numa opção. "Outro" abre o campo de texto em vez de avançar.
+  function escolher(opcao) {
+    if (opcao === 'Outro') {
+      setEscolhendoOutro(true);
+      return;
+    }
+    responder(opcao);
+  }
+
+  // Confirma o texto digitado em "Outro" (ignora se estiver vazio).
+  function confirmarOutro(e) {
+    e.preventDefault();
+    const texto = outro.trim();
+    if (!texto) return;
+    responder('Outro', { areaOutro: texto });
+  }
+
+  function voltar() {
+    setErro('');
+    setEscolhendoOutro(false);
+    setPerguntaAtual((atual) => Math.max(0, atual - 1));
+  }
+
+  return {
+    perguntas,
+    pergunta,
+    perguntaAtual,
+    respostas,
+    outro,
+    setOutro,
+    escolhendoOutro,
+    enviando,
+    erro,
+    concluido,
+    enviar,
+    escolher,
+    confirmarOutro,
+    voltar,
+  };
+}

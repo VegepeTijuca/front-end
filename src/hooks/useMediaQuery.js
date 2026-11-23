@@ -1,7 +1,14 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
-// Devolve true enquanto a media query casa, e atualiza quando a tela muda de tamanho.
+// Consultas usadas em mais de um lugar
+export const DESKTOP_QUERY = '(min-width: 1024px)';
+export const MOBILE_QUERY = '(max-width: 639px)';
+
+// true enquanto a consulta casa (ex.: tela maior que 1024px) e muda sozinho quando a tela muda.
+// useSyncExternalStore lê algo de fora do React (o tamanho da janela): recebe
+// como assinar as mudanças e como ler o valor de agora.
 export default function useMediaQuery(consulta) {
+  // avisa o React quando passa a casar ou deixa de casar
   const assinar = useCallback(
     (aoMudar) => {
       const mq = window.matchMedia(consulta);
