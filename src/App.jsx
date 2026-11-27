@@ -14,7 +14,6 @@ import EmBreve from './pages/EmBreve';
 import Configuracoes from './pages/Configuracoes';
 import Perfil from './pages/Perfil';
 import Sobre from './pages/Sobre';
-import RecuperarSenha from './pages/RecuperarSenha';
 import EntradaVisitante from './pages/EntradaVisitante';
 
 export default function App() {
@@ -28,7 +27,6 @@ export default function App() {
             <Route path="/login" element={<Login />} />
             <Route path="/cadastro" element={<Cadastro />} />
           </Route>
-          <Route path="/recuperar-senha" element={<RecuperarSenha />} />
           {/* atalho do modo visitante: abre o app sem backend */}
           <Route path="/visitante" element={<EntradaVisitante />} />
 
