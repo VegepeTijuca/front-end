@@ -191,3 +191,118 @@ html { scroll-behavior: smooth; }
     transition-duration: 0.01ms !important;
   }
 }
+
+/* ---------- Calendário: botão "+ mais" e popover de eventos ---------- */
+/* O FullCalendar cria estes elementos fora da árvore React do calendário,
+   então o tema escuro é aplicado explicitamente pelo atributo data-tema. */
+.fc .fc-daygrid-more-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .25rem;
+  margin: 3px 2px 1px;
+  padding: 4px 10px;
+  border: 1px solid rgb(51 73 214 / 18%);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #eef2ff, #e0e7ff);
+  color: #263aa8;
+  font-size: .75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-decoration: none;
+  box-shadow: 0 2px 7px rgb(30 41 59 / 8%);
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+  animation: fc-more-enter .28s cubic-bezier(.22, 1, .36, 1) both;
+}
+.fc .fc-daygrid-more-link:hover {
+  transform: translateY(-2px) scale(1.04);
+  background: linear-gradient(135deg, #dbeafe, #c7d2fe);
+  box-shadow: 0 5px 13px rgb(51 73 214 / 18%);
+  color: #1e3a8a;
+}
+.fc .fc-daygrid-more-link:focus-visible {
+  outline: 3px solid rgb(99 102 241 / 55%);
+  outline-offset: 2px;
+}
+.fc .fc-popover {
+  overflow: hidden;
+  border: 1px solid #dbe3f0;
+  border-radius: 18px;
+  background: #fff;
+  color: #1e293b;
+  box-shadow: 0 18px 48px rgb(15 23 42 / 22%);
+  animation: fc-more-enter .22s cubic-bezier(.22, 1, .36, 1) both;
+}
+.fc .fc-popover .fc-popover-header {
+  padding: 10px 12px;
+  background: #f1f5ff;
+  color: #00264d;
+  font-size: .85rem;
+  font-weight: 800;
+}
+.fc .fc-popover .fc-popover-title {
+  font-weight: 800;
+}
+.fc .fc-popover .fc-popover-close {
+  padding: 3px;
+  border-radius: 8px;
+  color: #475569;
+  transition: background .18s ease, transform .18s ease;
+}
+.fc .fc-popover .fc-popover-close:hover {
+  transform: rotate(90deg);
+  background: #e2e8f0;
+}
+.fc .fc-popover .fc-daygrid-event {
+  margin: 3px 7px;
+  border-radius: 7px;
+}
+@keyframes fc-more-enter {
+  from { opacity: 0; transform: translateY(7px) scale(.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* No tema escuro o popover e o botão não herdam o branco padrão do plugin. */
+@media (prefers-reduced-motion: reduce) {
+  .fc .fc-daygrid-more-link,
+  .fc .fc-popover {
+    animation: none;
+    transition: none;
+  }
+}
+
+/* Correção definitiva: o popover do FullCalendar pode receber estilos do tema
+   Monarch com a mesma especificidade. Aumentamos a especificidade e forçamos
+   as cores do tema do app para todos os elementos internos do popover. */
+html [data-tema='escuro'] .fc .fc-popover,
+html [data-tema='escuro'] .fc .fc-popover .fc-popover-header,
+html [data-tema='escuro'] .fc .fc-popover .fc-popover-body {
+  background: #131c2e !important;
+  color: #e0e7f2 !important;
+  border-color: #3b4a6b !important;
+}
+html [data-tema='escuro'] .fc .fc-popover .fc-popover-header {
+  background: #202d48 !important;
+  color: #e8eefb !important;
+}
+html [data-tema='escuro'] .fc .fc-popover .fc-popover-title,
+html [data-tema='escuro'] .fc .fc-popover .fc-popover-close,
+html [data-tema='escuro'] .fc .fc-popover .fc-daygrid-event,
+html [data-tema='escuro'] .fc .fc-popover .fc-daygrid-event a,
+html [data-tema='escuro'] .fc .fc-popover .fc-event-title,
+html [data-tema='escuro'] .fc .fc-popover .fc-event-time {
+  color: #e0e7f2 !important;
+}
+html [data-tema='escuro'] .fc .fc-popover .fc-popover-close:hover {
+  background: #34415d !important;
+}
+html [data-tema='escuro'] .fc .fc-daygrid-more-link {
+  border-color: rgb(129 140 248 / 45%) !important;
+  background: linear-gradient(135deg, #27345a, #303d70) !important;
+  color: #dbeafe !important;
+}
+html [data-tema='escuro'] .fc .fc-daygrid-more-link:hover {
+  background: linear-gradient(135deg, #344675, #414f8b) !important;
+  color: #fff !important;
+}
+

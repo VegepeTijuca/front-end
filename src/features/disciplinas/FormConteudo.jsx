@@ -91,21 +91,6 @@ export default function FormConteudo({ disciplina_id, nomeDisciplina, onFechar, 
           />
         </div>
 
-        <div className="space-y-1.5">
-          <label htmlFor={`${idBase}-descricao`} className="block text-sm font-semibold text-slate-900">
-            Descrição <span className="font-normal text-slate-400">(opcional)</span>
-          </label>
-          <input
-            type="text"
-            id={`${idBase}-descricao`}
-            name="descricao"
-            placeholder="Descrição do conteúdo"
-            value={dadosConteudo.descricao}
-            onChange={aoAlterar}
-            className={campo}
-          />
-        </div>
-
         <Alerta>{erro}</Alerta>
       </form>
     </Modal>
