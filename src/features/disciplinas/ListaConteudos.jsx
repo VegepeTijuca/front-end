@@ -6,7 +6,7 @@ import Colapsavel from '../../ui/Colapsavel';
 import { atualizarConteudo, listarConteudos, removerConteudo } from '../../services/conteudoService';
 
 // Conteúdos de uma disciplina, com editar o título e excluir na linha. "versao" muda ao criar um conteúdo.
-export default function ListaConteudos({ disciplinaId, versao = 0, cor = COR_PADRAO }) {
+export default function ListaConteudos({ disciplina_id, versao = 0, cor = COR_PADRAO }) {
   const [conteudos, setConteudos] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState(null);
@@ -22,7 +22,7 @@ export default function ListaConteudos({ disciplinaId, versao = 0, cor = COR_PAD
   useEffect(() => {
     let cancelado = false;
 
-    listarConteudos(disciplinaId)
+    listarConteudos(disciplina_id)
       .then((dados) => {
         if (cancelado) return;
         setConteudos(dados);
@@ -38,7 +38,7 @@ export default function ListaConteudos({ disciplinaId, versao = 0, cor = COR_PAD
     return () => {
       cancelado = true;
     };
-  }, [disciplinaId, versao, recarga]);
+  }, [disciplina_id, versao, recarga]);
 
   // abre a edição com o título atual
   function comecarEdicao(c) {

@@ -1,6 +1,9 @@
-import { useState } from 'react';
-import { salvarPreferencias } from '../../services/usuarioService';
+import { useEffect, useRef, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import useAuth from '../../hooks/useAuth';
+import { concluirSetup, salvarPreferencias } from '../../services/usuarioService';
 import { aplicarPresets } from '../../services/presetService';
+import { limparSetupPendente } from '../../services/setupPendente';
 import { perguntas } from '../../data/perguntas';
 
 // Estado do questionário do setup. As respostas vão pra API de uma vez, na última pergunta.
@@ -12,6 +15,24 @@ export default function useSetupUsuario() {
   const [enviando, setEnviando] = useState(false);
   const [erro, setErro] = useState('');
   const [concluido, setConcluido] = useState(false);
+  const [direcao, setDirecao] = useState('avancar'); // pra animação entrar do lado certo
+  const [saindo, setSaindo] = useState(false); // true durante a saída da pergunta antiga
+  const temporizador = useRef(null);
+  const { atualizarUsuario } = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => () => clearTimeout(temporizador.current), []);
+
+  // Toca a animação de saída (~180ms) e só então troca a pergunta
+  function trocarCom(direcaoNova, acao) {
+    setDirecao(direcaoNova);
+    setSaindo(true);
+    clearTimeout(temporizador.current);
+    temporizador.current = setTimeout(() => {
+      acao();
+      setSaindo(false);
+    }, 180);
+  }
 
   const pergunta = perguntas[perguntaAtual];
   const ehUltima = perguntaAtual === perguntas.length - 1;
@@ -21,8 +42,14 @@ export default function useSetupUsuario() {
     setEnviando(true);
     setErro('');
     try {
+      // Guarda no navegador e na API (se a rota não existir, a cópia local garante o Perfil)
       await salvarPreferencias(dados);
       await aplicarPresets(dados); // nunca lança: falha aqui não trava o setup
+
+      // O que vale é isto: marca no backend que o setup acabou, pra não pedir de novo no login
+      await concluirSetup();
+      limparSetupPendente();
+      atualizarUsuario({ setup_completed: true });
       setConcluido(true);
     } catch {
       setErro('Não foi possível salvar suas preferências.');
@@ -42,12 +69,13 @@ export default function useSetupUsuario() {
     if (ehUltima) {
       enviar(novas);
     } else {
-      setPerguntaAtual((atual) => atual + 1);
+      trocarCom('avancar', () => setPerguntaAtual((atual) => atual + 1));
     }
   }
 
   // Clicou numa opção. "Outro" abre o campo de texto em vez de avançar.
   function escolher(opcao) {
+    if (saindo) return;
     if (opcao === 'Outro') {
       setEscolhendoOutro(true);
       return;
@@ -63,10 +91,22 @@ export default function useSetupUsuario() {
     responder('Outro', { areaOutro: texto });
   }
 
+  // "Pular por agora": conclui o setup sem respostas e vai pro painel.
+  // Sem isso a RotaPrivada devolvia a pessoa pro setup. Se a API falhar, pula mesmo assim
+  // (o backend vai pedir de novo no próximo login).
+  async function pular() {
+    if (enviando) return;
+    await concluirSetup().catch(() => {});
+    limparSetupPendente();
+    atualizarUsuario({ setup_completed: true });
+    navigate('/dashboard', { replace: true });
+  }
+
   function voltar() {
+    if (saindo) return;
     setErro('');
     setEscolhendoOutro(false);
-    setPerguntaAtual((atual) => Math.max(0, atual - 1));
+    trocarCom('voltar', () => setPerguntaAtual((atual) => Math.max(0, atual - 1)));
   }
 
   return {
@@ -77,12 +117,15 @@ export default function useSetupUsuario() {
     outro,
     setOutro,
     escolhendoOutro,
+    direcao,
+    saindo,
     enviando,
     erro,
     concluido,
     enviar,
     escolher,
     confirmarOutro,
+    pular,
     voltar,
   };
 }

@@ -5,7 +5,7 @@ import Alerta from '../../ui/Alerta';
 import { botaoDiscreto, botaoPrimario, campo } from '../../ui/classes';
 
 // Modal "Novo conteúdo" (a disciplina vem do card que abriu).
-export default function FormConteudo({ disciplinaId, nomeDisciplina, onFechar, onCriado }) {
+export default function FormConteudo({ disciplina_id, nomeDisciplina, onFechar, onCriado }) {
   const idBase = useId(); // id único pra ligar label e campo
   const [dadosConteudo, setDadosConteudo] = useState({ name: '', descricao: '' });
   const [enviando, setEnviando] = useState(false);
@@ -24,11 +24,11 @@ export default function FormConteudo({ disciplinaId, nomeDisciplina, onFechar, o
     setErro('');
 
     try {
-      // disciplinaId é o que liga o conteúdo à disciplina (igual ao presetService)
+      // disciplina_id é o que liga o conteúdo à disciplina (igual ao presetService)
       await criarConteudo({
         name: dadosConteudo.name.trim(),
         descricao: dadosConteudo.descricao.trim(),
-        disciplinaId,
+        disciplina_id,
       });
       onCriado?.(); // o card recarrega a lista e fecha o modal
     } catch (err) {

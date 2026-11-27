@@ -79,18 +79,18 @@ const rotas = {
     aoRemover: (disciplina) =>
       gravarLocal(
         'conteudos',
-        colecao('conteudos').filter((c) => String(c.disciplinaId) !== String(disciplina.id))
+        colecao('conteudos').filter((c) => String(c.disciplina_id) !== String(disciplina.id))
       ),
   }),
   conteudos: crud('conteudos', {
     // aceita "disciplina_id" também, só por garantia
     aoCriar: ({ disciplina_id, ...conteudo }) => ({
       ...conteudo,
-      disciplinaId: conteudo.disciplinaId ?? disciplina_id,
+      disciplina_id: conteudo.disciplina_id ?? disciplina_id,
     }),
-    // ?disciplinaId=... lista só os conteúdos daquela disciplina
+    // ?disciplina_id=... lista só os conteúdos daquela disciplina
     filtro: (conteudo, params) =>
-      params.disciplinaId == null || String(conteudo.disciplinaId) === String(params.disciplinaId),
+      params.disciplina_id == null || String(conteudo.disciplina_id) === String(params.disciplina_id),
   }),
   tarefas: crud('tarefas', { aoCriar: (tarefa) => ({ done: false, ...tarefa }) }),
   eventos: crud('eventos'),

@@ -46,7 +46,11 @@ export default function FormLogin() {
     try {
       const resposta = await login(dados);
       entrar(resposta.token, resposta.user);
-      navigate(location.state?.de ?? '/dashboard', { replace: true });
+
+      // O backend avisa no login se o setup já foi feito. Só false manda pro setup:
+      // se o campo não vier, segue normal pra ninguém ficar preso.
+      const faltaSetup = resposta.user?.setup_completed === false;
+      navigate(faltaSetup ? '/setup-usuario' : (location.state?.de ?? '/dashboard'), { replace: true });
     } catch (err) {
       setErro(mensagemErro(err, 'Não foi possível entrar.'));
     } finally {
