@@ -7,7 +7,6 @@ import useEdicaoDisciplina from './useEdicaoDisciplina';
 import Colapsavel from '../../ui/Colapsavel';
 import { COR_PADRAO } from './cores';
 
-// Uma disciplina: nome, descrição, editar/excluir e os conteúdos. "onAlterada" faz a página recarregar a lista.
 export default function CardDisciplina({ id, nomeDisciplina, descricao = '', cor = COR_PADRAO, onAlterada }) {
   const [formConteudoAberto, setFormConteudoAberto] = useState(false);
   const [conteudosAbertos, setConteudosAbertos] = useState(false);
