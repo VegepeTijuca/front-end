@@ -6,8 +6,8 @@ import { LINKS_LANDING } from '../../data/landing';
 // Logado, mostra só "Painel"; senão, "Entrar" e "Criar conta".
 export default function BarraNavegacao({ autenticado }) {
   return (
-    <nav className="mx-auto flex max-w-5xl items-center justify-between rounded-full bg-white/90 px-4 py-2.5 shadow-sm shadow-ink/5 backdrop-blur sm:px-6">
-      <Link to="/">
+    <nav className="mx-auto flex max-w-5xl items-center justify-between rounded-full bg-white/90 gap-2 px-3 py-2.5 shadow-sm shadow-ink/5 backdrop-blur sm:px-6">
+      <Link to="/" className="shrink-0">
         <Marca className="text-2xl font-extrabold tracking-tight text-accent" />
       </Link>
 
@@ -34,13 +34,13 @@ export default function BarraNavegacao({ autenticado }) {
           <>
             <Link
               to="/login"
-              className="hidden rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition-colors hover:text-accent sm:inline-flex"
+              className="rounded-full px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:text-accent sm:px-4"
             >
               Entrar
             </Link>
             <Link
               to="/cadastro"
-              className="rounded-full bg-accent px-5 py-2 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
+              className="whitespace-nowrap rounded-full bg-accent px-4 py-2 sm:px-5 text-sm font-semibold text-white transition-colors hover:bg-accent-dark"
             >
               Criar conta
             </Link>

@@ -103,16 +103,6 @@ export default function FormLogin() {
         <BotaoVisitante className="w-full rounded-xl px-4 py-3 text-sm font-semibold text-slate-600 underline underline-offset-2 transition hover:text-brand">
           Entrar sem conta (modo visitante)
         </BotaoVisitante>
-
-        <p className="text-center text-sm text-slate-500">
-          Esqueceu a senha?{' '}
-          <Link
-            to="/recuperar-senha"
-            className="font-semibold text-slate-900 underline underline-offset-2 hover:text-brand"
-          >
-            Clique aqui
-          </Link>
-        </p>
       </form>
     </AuthLayout>
   );

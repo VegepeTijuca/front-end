@@ -69,15 +69,16 @@ export default function Navbar({ aberto, onFechar }) {
           aria-label="Menu"
           data-tema-fixo
           aria-hidden={!aberto}
-          className={`absolute inset-y-0 left-0 flex w-72 max-w-[85vw] flex-col overflow-y-auto bg-navy p-6 text-white shadow-2xl transition-transform duration-300 ease-out ${
-            aberto ? 'translate-x-0' : '-translate-x-full'
+          // mesmo visual da barra do desktop: painel flutuante, cantos arredondados e padding igual
+          className={`absolute inset-y-3 left-3 flex w-72 max-w-[calc(100vw-1.5rem)] flex-col overflow-x-hidden overflow-y-auto rounded-3xl bg-navy p-3 text-white shadow-2xl shadow-slate-900/30 transition-transform duration-300 ease-out ${
+            aberto ? 'translate-x-0' : '-translate-x-[110%]'
           }`}
         >
           <button
             type="button"
             onClick={onFechar}
             aria-label="Fechar menu"
-            className="mb-4 self-end rounded-lg p-2 text-white hover:bg-white/10"
+            className="-mb-1 self-end rounded-xl p-2 text-white hover:bg-white/10"
           >
             <span aria-hidden="true">✕</span>
           </button>

@@ -63,8 +63,8 @@ export default function Configuracoes() {
           <PainelPagina
             id="materias"
             ativa={ativa === 'materias'}
-            titulo="Matérias prontas"
-            texto="Adicione disciplinas e conteúdos organizados por edital."
+            titulo="Kits de matérias"
+            texto="Escolha um kit e adicione de uma vez as disciplinas e os conteúdos: ENEM, Ensino Médio, concursos, programação e mais."
           >
             <PacotesMaterias />
           </PainelPagina>

@@ -55,12 +55,17 @@
   }
 }
 
+/* variante "escuro:" pro Tailwind: escuro:bg-... só vale dentro do app em modo escuro */
+@custom-variant escuro (&:where([data-tema='escuro'], [data-tema='escuro'] *));
+
 /* ---------- Modo escuro ----------
    Só vale dentro do app: o AppLayout põe data-tema="escuro" na raiz. As páginas públicas não têm
    esse atributo e continuam claras. As telas não mudam: aqui trocamos os VALORES das cores do
    Tailwind (bg-white, text-slate-500...), que são variáveis. Uma escala cinza invertida. */
 html [data-tema='escuro'] {
   color-scheme: dark; /* campos de data, rolagem e listas nativas ficam escuros */
+  /* cor padrão do texto: quem não define cor (nome do conteúdo, por ex.) herda esta, em vez do preto */
+  color: var(--color-slate-800);
 
   --color-page: #0b1220; /* fundo da página */
   --color-white: #131c2e; /* cartões e janelas */
@@ -93,6 +98,7 @@ html [data-tema='escuro'] {
   --tema-titulo: #e8eefb; /* no lugar de text-navy */
   --tema-link: #7fb2f0; /* no lugar de text-brand */
   --tema-borda-destaque: #4d93e0; /* no lugar de border-brand */
+  --tema-destaque: #9db0ff; /* no lugar de text-accent (azul das páginas públicas/Sobre) */
 
   /* o calendário usa o fundo dos cartões, não o preto do tema dele */
   --fc-monarch-background: var(--color-white);
@@ -110,7 +116,15 @@ html [data-tema='escuro'] {
   /* azul das marcas usado como fundo (bg-brand, bg-navy) não muda; só como texto e borda */
   [data-tema='escuro'] .text-navy { color: var(--tema-titulo); }
   [data-tema='escuro'] .text-brand { color: var(--tema-link); }
+  /* hover também: sem isso o texto volta pro azul escuro e some no fundo */
+  [data-tema='escuro'] .hover\:text-navy:hover { color: var(--tema-titulo); }
+  [data-tema='escuro'] .hover\:text-brand:hover { color: var(--tema-link); }
   [data-tema='escuro'] .border-brand { border-color: var(--tema-borda-destaque); }
+
+  /* páginas públicas dentro do app (Sobre): texto ink e accent somem no fundo escuro */
+  [data-tema='escuro'] .text-ink { color: var(--tema-titulo); }
+  [data-tema='escuro'] .text-accent { color: var(--tema-destaque); }
+  [data-tema='escuro'] .text-accent\/20 { color: rgb(157 176 255 / 0.4); }
 
   /* texto branco sobre botão colorido continua branco (o --color-white virou cor de cartão) */
   [data-tema='escuro'] .text-white { color: #fff; }

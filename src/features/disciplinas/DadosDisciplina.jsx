@@ -31,13 +31,13 @@ export default function DadosDisciplina({ edicao, nomeDisciplina, descricao, cor
     <>
       {/* border transparente = mesmo tamanho do campo de edição */}
       <h2 className="flex items-center gap-2 border border-transparent px-2 py-0.5 -mx-2 text-lg font-bold text-navy">
-        {nomeDisciplina}
-        <span style={{ color: cor }} aria-hidden="true">
+        <span className="min-w-0 break-words">{nomeDisciplina}</span>
+        <span className="shrink-0" style={{ color: cor }} aria-hidden="true">
           ✦
         </span>
       </h2>
       {descricao && (
-        <p className="mt-0.5 border border-transparent px-2 py-0.5 -mx-2 text-sm text-slate-500">{descricao}</p>
+        <p className="mt-0.5 border border-transparent px-2 py-0.5 -mx-2 text-sm break-words text-slate-500">{descricao}</p>
       )}
     </>
   );

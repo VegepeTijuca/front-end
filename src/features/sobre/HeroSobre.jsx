@@ -5,9 +5,9 @@ export default function HeroSobre() {
   return (
     <section className="p-3 sm:p-5">
       {/* 4 fundos empilhados: brilhos e uma base de azul claro a branco */}
-      <div className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(ellipse_at_50%_0%,rgba(91,141,255,0.55),transparent_65%),radial-gradient(circle_at_0%_35%,rgba(51,73,214,0.25),transparent_45%),radial-gradient(circle_at_100%_35%,rgba(56,189,248,0.28),transparent_45%),linear-gradient(#cfdcff_0%,#e9f0ff_38%,#ffffff_80%)] px-4 pt-5 sm:px-8">
+      <div className="relative overflow-hidden rounded-[2rem] bg-[radial-gradient(ellipse_at_50%_0%,rgba(91,141,255,0.55),transparent_65%),radial-gradient(circle_at_0%_35%,rgba(51,73,214,0.25),transparent_45%),radial-gradient(circle_at_100%_35%,rgba(56,189,248,0.28),transparent_45%),linear-gradient(#cfdcff_0%,#e9f0ff_38%,#ffffff_80%)] px-4 pt-5 escuro:bg-[radial-gradient(ellipse_at_50%_0%,rgba(88,112,242,0.35),transparent_65%),radial-gradient(circle_at_0%_35%,rgba(51,73,214,0.22),transparent_45%),radial-gradient(circle_at_100%_35%,rgba(56,189,248,0.14),transparent_45%),linear-gradient(#18244a_0%,#101a33_45%,#131c2e_85%)] sm:px-8">
         <div className="mx-auto mt-14 max-w-3xl pb-16 text-center sm:mt-20 sm:pb-20">
-          <h1 className="text-4xl font-bold leading-[1.2] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+          <h1 className="text-4xl font-bold leading-[1.45] tracking-tight text-ink sm:text-6xl sm:leading-[1.3] lg:text-7xl">
             O planejador de estudos pensado <Destaque>por quem vive a rotina de um estudante.</Destaque>
           </h1>
 

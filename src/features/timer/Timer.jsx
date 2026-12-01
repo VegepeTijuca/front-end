@@ -25,7 +25,7 @@ function Cabecalho({ sessao }) {
       <p className="mb-2 text-sm font-semibold uppercase tracking-[0.2em] text-brand">
         {emPausa ? 'Hora do descanso' : 'Sessão de estudo'}
       </p>
-      <h2 className="text-3xl font-bold tracking-tight text-slate-900">{titulo}</h2>
+      <h2 className="break-words text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl">{titulo}</h2>
       <p className="mt-2 text-sm text-slate-500">{apoio}</p>
     </header>
   );

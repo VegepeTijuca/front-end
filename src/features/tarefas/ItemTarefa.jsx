@@ -1,3 +1,5 @@
+import { BotaoIcone } from '../../ui/Icones';
+
 // Uma linha da lista: caixa de marcar, nome e botão de excluir.
 // "indice" escalona a animação de entrada (máx. 8).
 export default function ItemTarefa({ tarefa, indice, onAtualizar, onRemover }) {
@@ -35,17 +37,12 @@ export default function ItemTarefa({ tarefa, indice, onAtualizar, onRemover }) {
         {tarefa.name}
       </span>
 
-      <button
-        type="button"
+      <BotaoIcone
+        tipo="excluir"
+        rotulo={`Excluir "${tarefa.name}"`}
+        dica="Excluir"
         onClick={() => onRemover(tarefa.id)}
-        aria-label={`Excluir "${tarefa.name}"`}
-        title="Excluir"
-        className="grid h-9 w-9 shrink-0 place-items-center rounded-lg text-slate-400 transition hover:bg-red-50 hover:text-red-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500"
-      >
-        <svg viewBox="0 0 20 20" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth="1.8">
-          <path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10M9 9v4M11 9v4" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-      </button>
+      />
     </li>
   );
 }

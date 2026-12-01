@@ -1,10 +1,13 @@
-// Logo do menu: nome completo na barra aberta, só o "Ʌ" na recolhida (as duas empilhadas, trocando a opacidade).
-export default function LogoNavbar({ compacto }) {
+// Logo exibido na navbar: símbolo compacto ou nome completo.
+export default function LogoNavbar({ compacto = false }) {
+  // Se o componente receber compacto ={true}, o logo mostrará apenas Ʌ
   return (
+    // Mantém as versões sobrepostas e alterna a transparência delas.
     <span className="relative block h-full w-full">
+      {/* Versão compacta com o símbolo "Ʌ". */}
       <span
         aria-hidden="true"
-        className={`absolute inset-0 grid place-items-center transition-opacity duration-300 ${
+        className={`pointer-events-none absolute inset-0 grid place-items-center select-none transition-opacity duration-300 ${
           compacto ? 'opacity-100 delay-100' : 'opacity-0'
         }`}
       >
@@ -13,8 +16,10 @@ export default function LogoNavbar({ compacto }) {
         </span>
       </span>
 
+      {/* Versão completa com o nome "CLɅSS.ME". */}
       <span
-        className={`absolute inset-0 flex items-center justify-center whitespace-nowrap text-4xl font-extrabold tracking-tight text-blue-500 transition-opacity duration-300 ${
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-0 flex items-center justify-center select-none whitespace-nowrap text-4xl font-extrabold tracking-tight text-blue-500 transition-opacity duration-300 ${
           compacto ? 'opacity-0' : 'opacity-100 delay-100'
         }`}
       >

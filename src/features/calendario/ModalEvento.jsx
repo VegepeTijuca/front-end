@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { botaoDiscreto, campoCompacto } from '../../ui/classes';
+import { BotaoIcone } from '../../ui/Icones';
 
 // Janela pra criar, editar e excluir eventos (usa <dialog>, como o Modal).
 // inicial: { id?, title, date 'YYYY-MM-DD', time 'HH:mm' ou '' }. onExcluir só aparece ao editar.
@@ -98,14 +99,13 @@ export default function ModalEvento({ inicial, onSalvar, onExcluir, onFechar, er
 
         <div className="flex items-center gap-3">
           {editando && (
-            <button
-              type="button"
+            <BotaoIcone
+              tipo="excluir"
+              rotulo="Excluir evento"
               disabled={salvando}
               onClick={() => onExcluir(inicial.id)}
-              className="rounded-xl px-4 py-2.5 text-sm font-semibold text-aviso transition hover:bg-tj-orange/10 disabled:opacity-60"
-            >
-              Excluir
-            </button>
+              className="h-10 w-10"
+            />
           )}
           <div className="ml-auto flex gap-3">
             <button type="button" onClick={onFechar} className={botaoDiscreto}>

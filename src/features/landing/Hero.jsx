@@ -30,7 +30,7 @@ export default function Hero({ autenticado }) {
             {HERO.selo}
           </span>
 
-          <h1 className="mt-6 text-5xl font-bold leading-[1.15] tracking-tight text-ink sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 text-4xl font-bold leading-[1.4] tracking-tight text-ink min-[400px]:text-5xl sm:text-6xl sm:leading-[1.25] lg:text-7xl">
             Estude com clareza. Alcance seus objetivos <Destaque>sem sobrecarga</Destaque>
           </h1>
 
