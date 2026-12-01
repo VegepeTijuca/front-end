@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import Alerta from '../../ui/Alerta';
 
 // Barrinhas de progresso: as até a pergunta atual ficam azuis
@@ -13,25 +12,27 @@ function Progresso({ perguntas, atual }) {
       className="mt-3 flex gap-1.5"
     >
       {perguntas.map((p, i) => (
-        <div
-          key={p.id}
-          className={`h-1.5 flex-1 rounded-full transition-colors ${i <= atual ? 'bg-brand' : 'bg-slate-200'}`}
-        />
+        <div key={p.id} className="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-200">
+          <div
+            className={`h-full origin-left rounded-full bg-brand transition-transform duration-500 ease-out ${
+              i <= atual ? 'scale-x-100' : 'scale-x-0'
+            }`}
+          />
+        </div>
       ))}
     </div>
   );
 }
 
-// Uma opção de resposta (emoji, texto e descrição). O atraso faz as opções entrarem uma depois da outra.
-function Opcao({ opcao, indice, selecionada, desabilitada, onEscolher }) {
+// Uma opção de resposta (emoji, texto e descrição).
+function Opcao({ opcao, selecionada, desabilitada, onEscolher }) {
   return (
     <button
-      style={{ animationDelay: `${indice * 60}ms` }}
       type="button"
       disabled={desabilitada}
       onClick={() => onEscolher(opcao.valor)}
       aria-pressed={selecionada}
-      className={`flex w-full animate-fade-up items-center gap-4 rounded-2xl border px-4 py-3.5 text-left transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] hover:border-brand hover:bg-brand/5 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 disabled:opacity-60 ${
+      className={`flex w-full items-center gap-4 rounded-2xl border px-4 py-3.5 text-left transition hover:-translate-y-0.5 hover:shadow-md active:scale-[0.99] hover:border-brand hover:bg-brand/5 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/20 disabled:opacity-60 ${
         selecionada ? 'border-brand bg-brand/5' : 'border-slate-200 bg-white'
       }`}
     >
@@ -70,7 +71,12 @@ function CampoOutro({ valor, onChange, onSubmit }) {
 
 // Uma pergunta do setup, com as opções. Todo o estado vem do useSetupUsuario (prop "setup").
 export default function PerguntaSetup({ setup }) {
-  const { perguntas, pergunta, perguntaAtual, respostas, escolhendoOutro, enviando, erro } = setup;
+  const { perguntas, pergunta, perguntaAtual, respostas, escolhendoOutro, enviando, erro, direcao, saindo } = setup;
+
+  // entra do lado de onde a pessoa está indo; na saída, vai pro lado oposto
+  const animacao = saindo
+    ? direcao === 'avancar' ? 'animate-sai-esquerda' : 'animate-sai-direita'
+    : direcao === 'avancar' ? 'animate-entra-direita' : 'animate-entra-esquerda';
 
   return (
     <>
@@ -78,34 +84,39 @@ export default function PerguntaSetup({ setup }) {
         <p className="font-semibold text-brand">
           Pergunta {perguntaAtual + 1} de {perguntas.length}
         </p>
-        <Link to="/dashboard" className="text-slate-500 hover:text-navy">
+        <button
+          type="button"
+          onClick={setup.pular}
+          disabled={enviando || saindo}
+          className="text-slate-500 hover:text-navy disabled:opacity-60"
+        >
           Pular por agora
-        </Link>
+        </button>
       </div>
 
       <Progresso perguntas={perguntas} atual={perguntaAtual} />
 
-      <h1 key={pergunta.id} className="mt-8 animate-fade-up text-3xl font-semibold tracking-tight text-slate-900">
-        {pergunta.titulo}
-      </h1>
-      <p className="mt-2 text-sm text-slate-500">{pergunta.ajuda}</p>
+      {/* título, ajuda e opções formam um bloco só: sai e entra junto, deslizando */}
+      <div key={pergunta.id} className={animacao}>
+        <h1 className="mt-8 text-3xl font-semibold tracking-tight text-slate-900">{pergunta.titulo}</h1>
+        <p className="mt-2 text-sm text-slate-500">{pergunta.ajuda}</p>
 
-      <div className="mt-6 space-y-3">
-        {pergunta.opcoes.map((opcao, i) => (
-          <Opcao
-            key={`${pergunta.id}-${opcao.valor}`}
-            opcao={opcao}
-            indice={i}
-            selecionada={respostas[pergunta.id] === opcao.valor || (opcao.valor === 'Outro' && escolhendoOutro)}
-            desabilitada={enviando}
-            onEscolher={setup.escolher}
-          />
-        ))}
+        <div className="mt-6 space-y-3">
+          {pergunta.opcoes.map((opcao) => (
+            <Opcao
+              key={`${pergunta.id}-${opcao.valor}`}
+              opcao={opcao}
+              selecionada={respostas[pergunta.id] === opcao.valor || (opcao.valor === 'Outro' && escolhendoOutro)}
+              desabilitada={enviando || saindo}
+              onEscolher={setup.escolher}
+            />
+          ))}
+        </div>
+
+        {escolhendoOutro && (
+          <CampoOutro valor={setup.outro} onChange={setup.setOutro} onSubmit={setup.confirmarOutro} />
+        )}
       </div>
-
-      {escolhendoOutro && (
-        <CampoOutro valor={setup.outro} onChange={setup.setOutro} onSubmit={setup.confirmarOutro} />
-      )}
 
       {enviando && (
         <p role="status" className="mt-4 text-sm text-slate-500">

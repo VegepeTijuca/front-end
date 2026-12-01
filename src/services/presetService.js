@@ -12,7 +12,7 @@ async function criarMateria(materia) {
   const id = disciplina.id ?? disciplina._id;
   try {
     await Promise.all(
-      materia.conteudos.map((conteudo) => criarConteudo({ name: conteudo, descricao: '', disciplinaId: id }))
+      materia.conteudos.map((conteudo) => criarConteudo({ name: conteudo, descricao: '', disciplina_id: id }))
     );
   } catch (err) {
     await removerDisciplina(id).catch(() => {}); // se nem apagar der, deixa quieto

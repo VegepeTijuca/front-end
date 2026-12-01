@@ -8,6 +8,7 @@ import CampoAuth from './CampoAuth';
 import BotaoGoogle from './BotaoGoogle';
 import PassosCadastro from './PassosCadastro';
 import { validarCadastro } from './validacao';
+import { marcarSetupPendente } from '../../services/setupPendente';
 import { botaoAuth, linkAuth } from '../../ui/classes';
 
 // Texto do painel azul
@@ -67,7 +68,10 @@ export default function FormCadastro() {
         sessao = await login({ login: dados.email, password: dados.password });
       }
 
-      entrar(sessao.token, sessao.user);
+      // Conta nova sempre passa pelo setup. Marca ANTES de entrar, senão a RotaPublica
+      // vê a pessoa logada e manda direto pro painel.
+      marcarSetupPendente();
+      entrar(sessao.token, sessao.user ? { ...sessao.user, setup_completed: false } : null);
       navigate('/setup-usuario', { replace: true });
     } catch (err) {
       setErros([erroDoCadastro(err)]);

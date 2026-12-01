@@ -7,9 +7,9 @@ import useEdicaoDisciplina from './useEdicaoDisciplina';
 import Colapsavel from '../../ui/Colapsavel';
 import { COR_PADRAO } from './cores';
 
-// Uma disciplina: nome, descrição, editar/excluir e os conteúdos. "onAlterada" faz a página recarregar a lista.
 export default function CardDisciplina({ id, nomeDisciplina, descricao = '', cor = COR_PADRAO, onAlterada }) {
   const [formConteudoAberto, setFormConteudoAberto] = useState(false);
+  const [conteudosAbertos, setConteudosAbertos] = useState(false);
   // sobe a cada conteúdo criado, e a lista busca de novo
   const [versao, setVersao] = useState(0);
   // lógica de editar/excluir
@@ -43,22 +43,37 @@ export default function CardDisciplina({ id, nomeDisciplina, descricao = '', cor
         </p>
       </Colapsavel>
 
-      <ListaConteudos disciplinaId={id} versao={versao} cor={cor} />
+      <div className="mt-3">
+        <button
+          type="button"
+          aria-expanded={conteudosAbertos}
+          aria-controls={`conteudos-${id}`}
+          className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-navy transition hover:bg-slate-50 active:scale-[0.98]"
+          onClick={() => setConteudosAbertos((aberto) => !aberto)}
+        >
+          <span aria-hidden="true">{conteudosAbertos ? '▾' : '▸'}</span>
+          {conteudosAbertos ? 'Ocultar conteúdos' : 'Mostrar conteúdos'}
+        </button>
+      </div>
 
-      {/* botão com só a borda, em pílula */}
-      <button
-        type="button"
-        aria-haspopup="dialog"
-        className="mt-3 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-navy transition hover:bg-slate-50 active:scale-[0.98]"
-        onClick={() => setFormConteudoAberto(true)}
-      >
-        Adicionar conteúdo
-      </button>
+      {conteudosAbertos && (
+        <div id={`conteudos-${id}`} className="mt-2">
+          <ListaConteudos disciplina_id={id} versao={versao} cor={cor} />
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            className="mt-3 rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-navy transition hover:bg-slate-50 active:scale-[0.98]"
+            onClick={() => setFormConteudoAberto(true)}
+          >
+            Adicionar conteúdo
+          </button>
+        </div>
+      )}
 
       {/* a disciplina já vem deste card */}
       {formConteudoAberto && (
         <FormConteudo
-          disciplinaId={id}
+          disciplina_id={id}
           nomeDisciplina={nomeDisciplina}
           onFechar={() => setFormConteudoAberto(false)}
           onCriado={() => {

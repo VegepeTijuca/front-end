@@ -3,6 +3,7 @@ import api from '../services/api';
 import { perfil } from '../services/authService';
 import { gravarToken, lerTokenValido, tokenExpirado } from '../services/token';
 import { ativarVisitante, desativarVisitante, ehVisitante, USUARIO_VISITANTE } from '../services/visitante';
+import { limparSetupPendente } from '../services/setupPendente';
 import { AuthContext } from './AuthContext';
 
 // Guarda quem está logado e oferece entrar/sair para o app todo (use pelo hook useAuth).
@@ -17,6 +18,7 @@ export default function AuthProvider({ children }) {
 
   // useCallback mantém a mesma função entre renders, pra não disparar os efeitos abaixo à toa.
   const entrarVisitante = useCallback(() => {
+    limparSetupPendente();
     gravarToken(null);
     ativarVisitante();
     setToken(TOKEN_VISITANTE);
@@ -29,7 +31,13 @@ export default function AuthProvider({ children }) {
     setUser(usuario);
   }, []);
 
+  // Mescla campos novos no usuário atual (ex.: setup_completed depois do setup)
+  const atualizarUsuario = useCallback((parcial) => {
+    setUser((atual) => ({ ...atual, ...parcial }));
+  }, []);
+
   const sair = useCallback(() => {
+    limparSetupPendente();
     desativarVisitante();
     gravarToken(null);
     setToken(null);
@@ -79,8 +87,8 @@ export default function AuthProvider({ children }) {
 
   // useMemo evita recriar este objeto a cada render (senão toda tela que usa useAuth redesenharia à toa).
   const valor = useMemo(
-    () => ({ token, user, autenticado: Boolean(token), visitante: token === TOKEN_VISITANTE, entrar, entrarVisitante, sair }),
-    [token, user, entrar, entrarVisitante, sair]
+    () => ({ token, user, autenticado: Boolean(token), visitante: token === TOKEN_VISITANTE, entrar, entrarVisitante, sair, atualizarUsuario }),
+    [token, user, entrar, entrarVisitante, sair, atualizarUsuario]
   );
 
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>;
