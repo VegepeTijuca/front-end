@@ -14,7 +14,7 @@ export default function Valores() {
             key={valor.numero}
             className="rounded-3xl border border-slate-100 bg-page p-7 transition duration-300 hover:-translate-y-1.5 hover:shadow-lg"
           >
-            {/* text-accent/20 = azul com 20% de opacidade (número "apagado") */}
+            {/* número em tom apagado */}
             <span className="text-5xl font-extrabold text-accent/20">{valor.numero}</span>
             <h3 className="mt-4 text-xl font-bold text-ink">{valor.titulo}</h3>
             <p className="mt-2 leading-relaxed text-slate-600">{valor.texto}</p>

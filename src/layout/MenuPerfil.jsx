@@ -27,7 +27,6 @@ export default function MenuPerfil({ user, visitante, onSair }) {
 
     document.addEventListener('mousedown', aoClicarFora);
     document.addEventListener('keydown', aoApertarTecla);
-    // tira os ouvintes quando o menu fecha
     return () => {
       document.removeEventListener('mousedown', aoClicarFora);
       document.removeEventListener('keydown', aoApertarTecla);

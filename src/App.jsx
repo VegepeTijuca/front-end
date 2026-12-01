@@ -44,7 +44,7 @@ export default function App() {
             </Route>
           </Route>
 
-          {/* qualquer outro endereço */}
+          {/* rota não encontrada */}
           <Route path="*" element={<EmBreve titulo="Página não encontrada" tela />} />
         </Routes>
       </BrowserRouter>

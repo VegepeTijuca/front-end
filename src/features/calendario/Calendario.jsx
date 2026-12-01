@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import FullCalendar, { useCalendarController } from '@fullcalendar/react';
 
-// CSS do FullCalendar
+// estilo CSS do FullCalendar
 import '@fullcalendar/react/skeleton.css'; // base, sempre necessário
 import '@fullcalendar/react/themes/monarch/theme.css';
 import '@fullcalendar/react/themes/monarch/palettes/purple.css';

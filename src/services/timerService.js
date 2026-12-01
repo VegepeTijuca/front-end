@@ -21,7 +21,6 @@ function deApi(t) {
   };
 }
 
-// Lista os timers salvos
 export async function listarTimers() {
   const { data } = await api.get(ROTA);
   return data.map(deApi);

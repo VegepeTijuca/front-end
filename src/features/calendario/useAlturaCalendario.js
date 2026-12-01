@@ -9,7 +9,6 @@ export default function useAlturaCalendario(expandido) {
     if (!expandido) return; // na versão pequena a altura é automática
     const aoRedimensionar = () => setAltura(alturaExpandida());
     window.addEventListener('resize', aoRedimensionar);
-    // tira o ouvinte ao sair da tela
     return () => window.removeEventListener('resize', aoRedimensionar);
   }, [expandido]);
 

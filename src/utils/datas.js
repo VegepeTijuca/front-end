@@ -22,12 +22,12 @@ export function diasAteHoje(data) {
   return Math.round((inicioDoDia(data) - inicioDoDia(new Date())) / 86400000);
 }
 
-// 'YYYY-MM-DD' (ou 'YYYY-MM-DDTHH:mm') -> { date, time }
+// 'AAAA-MM-DD' (ou 'AAAA-MM-DDTHH:mm') -> { date, time }
 export function separarDataHora(str) {
   return { date: str.slice(0, 10), time: str.length > 10 ? str.slice(11, 16) : '' };
 }
 
-// 'YYYY-MM-DD' ou 'YYYY-MM-DDTHH:mm' -> Date no horário local
+// 'AAAA-MM-DD' ou 'AAAA-MM-DDTHH:mm' -> Date no horário local
 export function paraData(str) {
   const [ano, mes, dia] = str.slice(0, 10).split('-').map(Number);
   const [hora, minuto] = str.length > 10 ? str.slice(11, 16).split(':').map(Number) : [0, 0];

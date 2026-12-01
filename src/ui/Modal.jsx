@@ -8,7 +8,6 @@ export default function Modal({ titulo, onFechar, children, rodape, largura = 'm
   const idTitulo = useId();
   const comecouNoFundo = useRef(false);
 
-  // abre assim que aparece
   useEffect(() => {
     const dialog = ref.current;
     if (dialog && !dialog.open) {

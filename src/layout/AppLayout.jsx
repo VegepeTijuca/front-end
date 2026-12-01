@@ -16,14 +16,14 @@ export default function AppLayout() {
   const tour = useTourInicial({ user, token });
   const { escuro } = useTema();
 
-  // Um estado só pro menu: no desktop é a barra lateral, no celular é a gaveta.
+  // Um único estado controla o menu: barra lateral no desktop, gaveta no celular.
   const desktop = useMediaQuery(DESKTOP_QUERY);
   const [navAberto, setNavAberto] = useState(desktop);
 
   const fecharNav = useCallback(() => setNavAberto(false), []);
   const alternarNav = useCallback(() => setNavAberto((aberto) => !aberto), []);
 
-  // Ao mudar o tamanho da tela: abre no desktop, fecha no celular.
+  // Ao redimensionar a tela, abre no desktop e fecha no celular.
   useEffect(() => {
     setNavAberto(desktop);
   }, [desktop]);
@@ -60,9 +60,9 @@ export default function AppLayout() {
           <MenuPerfil user={user} visitante={visitante} onSair={sairDaConta} />
         </header>
         <div className="flex-1">
-          {/* O key troca a cada página, então o conteúdo entra de novo com a animação.
-              Tem que ser fade-in (só opacidade): animações com transform deixam o botão "+" e os
-              modais (position: fixed) presos dentro desta caixa em vez de fixos na tela. */}
+          {/* O key muda a cada página, reiniciando a animação de entrada.
+              Precisa ser fade-in (só opacidade): animações com transform prendem o botão "+" e os
+              modais (position: fixed) dentro desta caixa, em vez de fixos na tela. */}
           <div key={location.pathname} className="animate-fade-in">
             <Outlet />
           </div>

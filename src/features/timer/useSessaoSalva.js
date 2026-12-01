@@ -6,11 +6,11 @@ import {
   removerSessao,
 } from '../../services/timerService';
 
-// quando não dá pra gravar a sessão, o timer segue funcionando
+// Falhar ao gravar não interrompe o timer.
 const AVISO_SYNC =
   'Não foi possível salvar a sessão. O timer continua funcionando, mas pode não ser lembrado ao recarregar.';
 
-// Guarda a sessão de estudo no armazenamento pra ela sobreviver ao F5: grava, atualiza, apaga e recupera.
+// Persiste a sessão de estudo para que sobreviva ao F5: grava, atualiza, apaga e recupera.
 // Não conta tempo nem conhece foco/descanso (isso é do useSessaoTimer).
 // "aoRecuperar" recebe a sessão que estava rodando quando a página abre.
 export default function useSessaoSalva({ aoRecuperar }) {
@@ -18,7 +18,7 @@ export default function useSessaoSalva({ aoRecuperar }) {
   const [aviso, setAviso] = useState('');
 
   // Promessa com o id da sessão salva (null se falhou). Atualizar e apagar se encadeiam nela,
-  // então chegam na API em ordem.
+  // então rodam na ordem em que foram chamados.
   const sessaoRef = useRef(Promise.resolve(null));
 
   // guarda a versão mais recente do callback sem refazer o efeito de abrir
@@ -27,7 +27,6 @@ export default function useSessaoSalva({ aoRecuperar }) {
     aoRecuperarRef.current = aoRecuperar;
   });
 
-  // ao abrir, busca a sessão que estava rodando
   useEffect(() => {
     let cancelado = false;
 
@@ -49,7 +48,7 @@ export default function useSessaoSalva({ aoRecuperar }) {
     };
   }, []);
 
-  // roda uma operação na sessão salva, na fila; se falhar, só avisa
+  // Enfileira uma operação na sessão salva; se falhar, só avisa.
   function sincronizar(operacao) {
     sessaoRef.current = sessaoRef.current.then(async (id) => {
       if (!id) return id;
@@ -63,7 +62,7 @@ export default function useSessaoSalva({ aoRecuperar }) {
     });
   }
 
-  // grava uma sessão nova; ela substitui a antiga
+  // A sessão nova substitui a antiga.
   function criar(dados) {
     sessaoRef.current = criarSessao(dados)
       .then((sessao) => {
@@ -76,12 +75,11 @@ export default function useSessaoSalva({ aoRecuperar }) {
       });
   }
 
-  // muda campos da sessão salva (pausar, retomar)
+  // Usado ao pausar e retomar.
   function atualizar(mudancas) {
     sincronizar((id) => atualizarSessao(id, mudancas));
   }
 
-  // apaga a sessão salva
   function apagar() {
     sincronizar((id) => removerSessao(id));
     sessaoRef.current = sessaoRef.current.then(() => null);

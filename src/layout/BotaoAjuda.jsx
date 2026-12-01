@@ -6,7 +6,6 @@ import {
   Plus, House, Clock, Bell, SquareCheckBig,
 } from 'lucide-react';
 
-// Linha da ajuda: ícone, título e explicação.
 function Topico({ icone: Icone, titulo, children }) {
   return (
     <li className="flex gap-3">
@@ -20,7 +19,7 @@ function Topico({ icone: Icone, titulo, children }) {
 }
 
 // Textos de ajuda de cada tela. A chave é o que vai em <CabecalhoPagina ajuda="..." />.
-// Pra mudar um texto, edita aqui.
+// Para mudar um texto, é só editar aqui.
 const AJUDA = {
   dashboard: {
     titulo: 'Como usar a Visão Geral',
@@ -77,7 +76,7 @@ const AJUDA = {
   },
 };
 
-// Botão "Como funciona": abre uma janela com a explicação da tela ("tela" = chave de AJUDA).
+// Botão "Como funciona": abre um modal com a explicação da tela ("tela" = chave de AJUDA).
 export default function BotaoAjuda({ tela, className = '' }) {
   const [aberto, setAberto] = useState(false);
   const ajuda = AJUDA[tela];

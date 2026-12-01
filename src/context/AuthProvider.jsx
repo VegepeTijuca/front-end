@@ -56,7 +56,7 @@ export default function AuthProvider({ children }) {
         return Promise.reject(err); // o erro continua chegando a quem fez a chamada
       }
     );
-    return () => api.interceptors.response.eject(id); // remove o interceptor ao desmontar
+    return () => api.interceptors.response.eject(id);
   }, [sair]);
 
   // Token com data de validade: confere a cada 30s e faz logout quando vencer, mesmo com o app aberto.

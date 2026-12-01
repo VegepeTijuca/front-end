@@ -19,7 +19,6 @@ export default function useDisciplinas() {
     }
   }, []);
 
-  // busca ao abrir a página
   useEffect(() => {
     recarregar();
   }, [recarregar]);

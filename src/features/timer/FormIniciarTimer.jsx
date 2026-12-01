@@ -2,7 +2,7 @@ import Colapsavel from '../../ui/Colapsavel';
 import { campoContorno, rotulo } from '../../ui/classes';
 import { TIMERS_SUGERIDOS } from '../../data/presets';
 
-// Campo de horário (HH:mm) com rótulo e uma dica opcional embaixo.
+// Campo de horário (HH:mm) com dica opcional.
 function CampoHora({ id, titulo, valor, onChange, dica }) {
   return (
     <div>
@@ -23,7 +23,7 @@ function CampoHora({ id, titulo, valor, onChange, dica }) {
   );
 }
 
-// Atalhos de duração: os timers salvos da pessoa ou, se não tiver nenhum, os sugeridos.
+// Atalhos de duração: os timers salvos ou, se não houver nenhum, os sugeridos.
 function Atalhos({ form }) {
   const { timers, escolhido, usarTimer, abrirModal } = form;
   const atalhos = timers.length > 0 ? timers : TIMERS_SUGERIDOS;
@@ -62,7 +62,7 @@ function Atalhos({ form }) {
   );
 }
 
-// Formulário que aparece antes de começar a estudar. Todo o estado vem do useFormTimer (prop "form").
+// Formulário exibido antes de começar a estudar. O estado vem do useFormTimer (prop "form").
 export default function FormIniciarTimer({ form, onSubmit }) {
   return (
     <form className="animate-fade-in space-y-5" onSubmit={onSubmit}>
