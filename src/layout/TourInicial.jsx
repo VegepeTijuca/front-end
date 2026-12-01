@@ -5,7 +5,6 @@ import {
   Calendar, BookOpen, House, Clock, LogOut, Settings, SquareCheckBig, User,
 } from 'lucide-react';
 
-// Linha da lista do tour: ícone e texto.
 function Ponto({ icone: Icone, children }) {
   return (
     <li className="flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2.5 text-sm text-slate-700">
@@ -15,7 +14,7 @@ function Ponto({ icone: Icone, children }) {
   );
 }
 
-// Passos do tour. Pra mudar um texto, edita aqui.
+// Passos do tour. Para mudar um texto, é só editar aqui.
 const PASSOS = [
   {
     titulo: 'Bem-vindo ao clʌss.me',
@@ -98,7 +97,7 @@ export default function TourInicial({ onFechar }) {
         </>
       }
     >
-      {/* o key refaz a animação a cada passo */}
+      {/* o key reinicia a animação a cada passo */}
       <div key={passo} className="animate-fade-in">
         <h3 className="text-2xl font-bold text-navy">{atual.titulo}</h3>
         <div className="mt-2">{atual.conteudo}</div>

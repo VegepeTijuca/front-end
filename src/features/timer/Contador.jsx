@@ -1,6 +1,6 @@
 import { formatarContador } from './tempo';
 
-// Relógio grande com o tempo que falta. O role="timer" e o aria-label servem pra leitor de tela.
+// Relógio grande com o tempo restante. role e aria-label são para leitores de tela.
 export default function Contador({ ms }) {
   const texto = formatarContador(ms);
 

@@ -5,16 +5,15 @@ import { PAUSA_PADRAO, inputParaMinutos, minutosParaInput } from './tempo';
 // Estado do formulário "Iniciar estudos": objetivo, durações, atalhos e janela de timers.
 // "bloqueado" = true enquanto não é hora de aplicar o timer padrão (carregando ou sessão rodando).
 export default function useFormTimer({ bloqueado }) {
-  const [objetivo, setObjetivo] = useState(''); // o que a pessoa vai estudar
+  const [objetivo, setObjetivo] = useState('');
   const [foco, setFoco] = useState(''); // duração do foco, em 'HH:mm'
   const [pausa, setPausa] = useState(PAUSA_PADRAO); // duração do descanso, em 'HH:mm'
   const [erro, setErro] = useState('');
-  const [timers, setTimers] = useState([]); // timers salvos pelo usuário
+  const [timers, setTimers] = useState([]);
   const [escolhido, setEscolhido] = useState(null); // id (ou chave) do atalho selecionado
   const [modalAberto, setModalAberto] = useState(false);
   const padraoAplicado = useRef(false); // o timer padrão só é aplicado uma vez
 
-  // Carrega os timers salvos.
   useEffect(() => {
     let cancelado = false;
     listarTimers()
@@ -25,14 +24,13 @@ export default function useFormTimer({ bloqueado }) {
     };
   }, []);
 
-  // Preenche o formulário com um timer (salvo ou sugerido).
   function usarTimer(timer) {
     setEscolhido(timer.id ?? timer.chave);
     setFoco(minutosParaInput(timer.foco));
     setPausa(minutosParaInput(timer.pausa ?? 0));
   }
 
-  // Se existe um timer padrão, já deixa o formulário preenchido com ele (uma vez só).
+  // Preenche o formulário com o timer padrão, se houver (uma vez só).
   useEffect(() => {
     if (padraoAplicado.current || bloqueado) return;
     const padrao = timers.find((timer) => timer.padrao);
@@ -42,19 +40,19 @@ export default function useFormTimer({ bloqueado }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [timers, bloqueado]);
 
-  // Ao fechar a janela de timers, recarrega os atalhos (a pessoa pode ter criado ou apagado).
+  // Ao fechar o modal, recarrega os atalhos (podem ter sido criados ou apagados lá).
   function fecharModal() {
     setModalAberto(false);
     listarTimers()
       .then((lista) => {
         setTimers(lista);
-        // se o timer selecionado foi apagado, tira a seleção
+        // se o timer selecionado foi apagado, desmarca
         setEscolhido((atual) => (lista.some((timer) => timer.id === atual) ? atual : null));
       })
       .catch(() => {});
   }
 
-  // Mexer na mão nas durações desmarca o atalho (já não é mais aquele timer).
+  // Editar as durações manualmente desmarca o atalho.
   function mudarFoco(valor) {
     setFoco(valor);
     setEscolhido(null);
@@ -65,7 +63,7 @@ export default function useFormTimer({ bloqueado }) {
     setEscolhido(null);
   }
 
-  // Confere os campos. Devolve { objetivo, foco, pausa } (minutos) ou null, mostrando o erro.
+  // Retorna { objetivo, foco, pausa } em minutos, ou null se algo for inválido (o erro fica visível).
   function validar() {
     const minutosFoco = inputParaMinutos(foco);
     const minutosPausa = inputParaMinutos(pausa);
@@ -79,7 +77,6 @@ export default function useFormTimer({ bloqueado }) {
     return { objetivo: objetivo.trim(), foco: minutosFoco, pausa: minutosPausa };
   }
 
-  // Volta tudo ao começo (chamado ao encerrar a sessão).
   function limpar() {
     setObjetivo('');
     setFoco('');

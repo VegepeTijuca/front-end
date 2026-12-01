@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { VIEWS } from './config';
 
-// Botão quadrado com um símbolo (setas). Com "className" dá pra esconder no celular.
+// Botão quadrado com setas
 function BotaoIcone({ label, onClick, className = '', children }) {
   return (
     <button

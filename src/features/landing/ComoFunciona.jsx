@@ -12,7 +12,7 @@ export default function ComoFunciona() {
       <ol className="mt-14 grid gap-6 md:grid-cols-3">
         {COMO_FUNCIONA.passos.map((passo) => (
           <li key={passo.numero} className={cartaoElevado}>
-            {/* accent/20 = azul com 20% de opacidade (número apagado) */}
+            {/* número em tom apagado */}
             <span className="text-5xl font-extrabold text-accent/20">{passo.numero}</span>
             <h3 className="mt-4 text-xl font-bold text-ink">{passo.titulo}</h3>
             <p className="mt-2 leading-relaxed text-slate-600">{passo.texto}</p>

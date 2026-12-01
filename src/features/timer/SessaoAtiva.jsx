@@ -1,27 +1,26 @@
 import { CircleCheck, Pause, Play } from 'lucide-react';
 import Contador from './Contador';
 
-// Texto do selo (o estado sempre aparece escrito, não só por cor)
+// O estado sempre aparece escrito no selo, nunca só por cor.
 function textoDoEstado({ finalizado, pausado, emPausa }) {
   if (finalizado) return 'Concluído';
   if (pausado) return 'Pausado';
   return emPausa ? 'Descansando' : 'Em andamento';
 }
 
-// Ícone do selo: ✓ concluído, ❚❚ pausado, ▶ rodando
 function IconeDoEstado({ finalizado, pausado }) {
   const Icone = finalizado ? CircleCheck : pausado ? Pause : Play;
   return <Icone className="h-4 w-4" />;
 }
 
-// O que o timer mostra com a sessão rodando: selo de estado, relógio e botões.
+// Selo de estado, relógio e botões enquanto a sessão roda.
 // "onEncerrar" vem de fora porque, além de parar a sessão, também limpa o formulário.
 export default function SessaoAtiva({ sessao, onEncerrar }) {
   const { finalizado, pausado, emPausa, restante, pausar, retomar } = sessao;
 
   return (
     <div className="animate-fade-in space-y-6">
-      {/* a cor do selo é sempre a mesma: quem diz o estado é o texto */}
+      {/* mesma cor em todos os estados; quem diferencia é o texto */}
       <div className="flex justify-center">
         <span
           role="status"
@@ -34,7 +33,7 @@ export default function SessaoAtiva({ sessao, onEncerrar }) {
 
       <Contador ms={restante} />
 
-      {/* só aparece quando acaba e não tem descanso pra começar */}
+      {/* só aparece ao terminar sem descanso programado */}
       {finalizado && (
         <p role="status" className="animate-pop text-center font-semibold text-slate-800">
           Sessão concluída! Bom trabalho.

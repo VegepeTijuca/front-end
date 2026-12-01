@@ -8,19 +8,18 @@ import ListaDisciplinas from '../features/disciplinas/ListaDisciplinas';
 import EstadoVazioDisciplinas from '../features/disciplinas/EstadoVazioDisciplinas';
 import useDisciplinas from '../features/disciplinas/useDisciplinas';
 
-// Página /disciplinas. Cada card busca os próprios conteúdos, aqui só vêm as disciplinas.
+// Página /disciplinas. Cada card busca os próprios conteúdos; aqui só vêm as disciplinas.
 export default function Disciplinas() {
   const { disciplinas, carregando, erro, recarregar } = useDisciplinas();
   const [formAberto, setFormAberto] = useState(false);
 
-  // Depois de criar: atualiza a lista e fecha a janela
   function aoCriar() {
     recarregar();
     setFormAberto(false);
   }
 
   return (
-    // coluna centralizada, pras linhas não ficarem compridas no notebook
+    // coluna centralizada para as linhas não ficarem longas demais em telas largas
     <main className="mx-auto w-full max-w-3xl space-y-6 px-4 py-8 sm:px-6 md:px-12">
       <CabecalhoPagina
         titulo="Disciplinas"

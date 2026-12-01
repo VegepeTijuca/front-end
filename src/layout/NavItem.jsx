@@ -18,7 +18,7 @@ export default function NavItem({ label, Icone, to, dica, end, onClick, compacto
     >
       {({ isActive }) => (
         <>
-          {/* tracinho azul na esquerda do item da página atual */}
+          {/* indicador azul à esquerda do item ativo */}
           {isActive && (
             <span
               aria-hidden="true"

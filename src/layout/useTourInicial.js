@@ -24,7 +24,6 @@ export default function useTourInicial({ user, token }) {
 
   const aberto = Boolean(user) && idUsuario != null && fechadoPara !== idUsuario && !tourJaVisto(idUsuario);
 
-  // fecha e anota que esse usuário já viu
   const fechar = useCallback(() => {
     setFechadoPara(idUsuario);
     try {

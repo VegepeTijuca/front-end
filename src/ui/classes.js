@@ -50,7 +50,6 @@ export const fundoPainelAzul = 'bg-[linear-gradient(165deg,#004A8F,#00356B_55%,#
 export const campoContorno =
   'w-full rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-brand focus:ring-4 focus:ring-brand/10';
 
-// Rótulo de campo
 export const rotulo = 'mb-2 block text-sm font-medium text-slate-700';
 
 // Cartão branco com sombra suave que sobe no hover (landing: Recursos e Como funciona)

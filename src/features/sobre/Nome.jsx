@@ -9,7 +9,7 @@ export default function Nome() {
 
       {/* items-end alinha por baixo (por causa do ".me") */}
       <div className="mt-10 flex flex-wrap items-end justify-center gap-2 sm:gap-3">
-        {/* o índice diferencia letras repetidas */}
+        {/* índice como key, já que há letras repetidas */}
         {NOME.letras.map((letra, i) => (
           <span
             key={i}

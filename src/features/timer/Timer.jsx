@@ -5,15 +5,14 @@ import SessaoAtiva from './SessaoAtiva';
 import useFormTimer from './useFormTimer';
 import useSessaoTimer from './useSessaoTimer';
 
-// Título e frase de apoio do cartão, que mudam conforme o estado do timer.
+// Título e frase de apoio do cartão, que variam conforme o estado do timer.
 function Cabecalho({ sessao }) {
   const { iniciado, emPausa, objetivo, pausado, fim } = sessao;
 
-  // título: o objetivo (ou "Descanso") enquanto roda; antes de começar, o nome do cartão
+  // enquanto roda mostra o objetivo (ou "Descanso"); antes disso, o nome do cartão
   let titulo = 'Timer de estudo';
   if (iniciado) titulo = emPausa ? 'Descanso' : objetivo;
 
-  // frase embaixo do título
   let apoio = 'Informe as durações de foco e descanso. O timer alterna entre elas até você encerrar.';
   if (iniciado) {
     const horaFinal = new Date(fim).toLocaleTimeString('pt-BR', { timeStyle: 'short' });
@@ -37,14 +36,12 @@ export default function Timer() {
   const sessao = useSessaoTimer();
   const form = useFormTimer({ bloqueado: sessao.carregando || sessao.iniciado });
 
-  // Só começa se o formulário estiver válido
   function iniciar(e) {
     e.preventDefault();
     const dados = form.validar();
     if (dados) sessao.iniciar(dados);
   }
 
-  // Encerra a sessão e limpa o formulário pra próxima
   function encerrar() {
     sessao.encerrar();
     form.limpar();
@@ -52,7 +49,7 @@ export default function Timer() {
 
   return (
     <section
-      // o fundo fica verdinho durante o descanso
+      // fundo verde-claro durante o descanso
       className={`mx-auto w-full max-w-2xl rounded-3xl border border-slate-200 p-6 shadow-sm transition-colors duration-700 ease-in-out sm:p-8 ${
         sessao.emPausa ? 'bg-emerald-50' : 'bg-slate-50'
       }`}

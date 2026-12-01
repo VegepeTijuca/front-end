@@ -4,18 +4,18 @@ import Modal from '../../ui/Modal';
 import { botaoPrimario, campoCompacto } from '../../ui/classes';
 import { criarTimer, definirTimerPadrao, listarTimers, removerTimer } from '../../services/timerService';
 
-// Janela pra ver, criar e apagar os timers salvos e escolher qual é o padrão.
-// Quem usa mostra só quando precisa: {aberto && <GerenciarTimers onFechar={...} />}
+// Modal para ver, criar e apagar timers salvos e escolher o padrão.
+// Quem usa renderiza só quando precisa: {aberto && <GerenciarTimers onFechar={...} />}
 export default function GerenciarTimers({ onFechar }) {
   const [timers, setTimers] = useState([]);
   const [erro, setErro] = useState('');
 
-  // campos do formulário de criar (ficam como texto, que é o que o <input> devolve)
+  // campos do formulário de criação (ficam como texto, que é o que o <input> devolve)
   const [nome, setNome] = useState('');
   const [foco, setFoco] = useState('25');
   const [pausa, setPausa] = useState('5');
 
-  // carrega ao abrir; "cancelado" evita mexer no estado se a janela fechar antes
+  // "cancelado" evita atualizar o estado se o modal fechar antes da resposta
   useEffect(() => {
     let cancelado = false;
     listarTimers()
@@ -26,7 +26,7 @@ export default function GerenciarTimers({ onFechar }) {
     };
   }, []);
 
-  // Cria um timer. Só limpa o nome se a API aceitou.
+  // O nome só é limpo se a API aceitar o timer.
   async function criar(evento) {
     evento.preventDefault();
     const minutosFoco = Number(foco);
@@ -47,7 +47,7 @@ export default function GerenciarTimers({ onFechar }) {
     }
   }
 
-  // tira da lista na hora e desfaz se a API falhar
+  // Tira da lista na hora e desfaz se a API falhar.
   async function remover(id) {
     const anterior = timers;
     setTimers((lista) => lista.filter((timer) => timer.id !== id));
@@ -59,7 +59,7 @@ export default function GerenciarTimers({ onFechar }) {
     }
   }
 
-  // idem: marca o padrão na hora e desfaz se falhar
+  // Mesma ideia: marca o padrão na hora e desfaz se falhar.
   async function tornarPadrao(id) {
     const anterior = timers;
     setTimers((lista) => lista.map((timer) => ({ ...timer, padrao: timer.id === id })));

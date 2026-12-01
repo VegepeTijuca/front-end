@@ -1,7 +1,7 @@
 import { useContext } from 'react';
 import { AuthContext } from '../context/AuthContext';
 
-// Acesso ao login em qualquer tela: { token, user, autenticado, visitante, entrar, entrarVisitante, sair }
+// Acesso ao login em qualquer tela: { token, user, autenticado, visitante, entrar, entrarVisitante, sair, atualizarUsuario }
 export default function useAuth() {
   const ctx = useContext(AuthContext);
   if (!ctx) throw new Error('useAuth deve ser usado dentro de <AuthProvider>');

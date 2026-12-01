@@ -57,7 +57,6 @@ export default function useEdicaoDisciplina({ id, nomeDisciplina, descricao, onA
     }
   }
 
-  // tudo que o card e os botões precisam
   return {
     editando,
     confirmandoExclusao,

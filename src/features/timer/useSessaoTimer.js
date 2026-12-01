@@ -8,15 +8,15 @@ export default function useSessaoTimer() {
   const [pausado, setPausado] = useState(false);
   const [restante, setRestante] = useState(0); // ms que faltam
   const [finalizado, setFinalizado] = useState(false);
-  const [objetivo, setObjetivo] = useState(''); // o que está estudando
-  const [focoMin, setFocoMin] = useState(0); // minutos de foco
-  const [pausaDepois, setPausaDepois] = useState(0); // minutos de descanso
+  const [objetivo, setObjetivo] = useState('');
+  const [focoMin, setFocoMin] = useState(0);
+  const [pausaDepois, setPausaDepois] = useState(0); // minutos de descanso após cada foco
   const [emPausa, setEmPausa] = useState(false); // true no descanso
   const transicaoRef = useRef(false); // evita começar a próxima fase duas vezes
 
   const iniciado = fim !== null;
 
-  // devolve ao timer a sessão que estava rodando antes do F5
+  // Restaura a sessão que estava rodando antes do F5.
   function recuperar(sessao) {
     const agora = Date.now();
     setObjetivo(sessao.objetivo);
@@ -31,7 +31,7 @@ export default function useSessaoTimer() {
 
   const salva = useSessaoSalva({ aoRecuperar: recuperar });
 
-  // Contagem: a cada segundo recalcula (fim - agora) em vez de tirar 1s, e não se atrasa com a aba em segundo plano.
+  // A cada segundo recalcula (fim - agora) em vez de subtrair 1s, para não atrasar com a aba em segundo plano.
   useEffect(() => {
     if (!iniciado || pausado || finalizado) return;
 
@@ -48,7 +48,7 @@ export default function useSessaoTimer() {
     return () => clearInterval(id);
   }, [iniciado, pausado, finalizado, fim]);
 
-  // mostra a fase no título da aba
+  // exibe a fase atual no título da aba
   const tituloFase = emPausa ? 'Descanso' : objetivo;
   useEffect(() => {
     if (!iniciado || !tituloFase) return;
@@ -59,7 +59,7 @@ export default function useSessaoTimer() {
     };
   }, [iniciado, tituloFase]);
 
-  // Começa uma fase (foco ou descanso) e grava como sessão ativa. "extras" é o resto do ciclo.
+  // Começa uma fase (foco ou descanso) e a grava como sessão ativa. "extras" são os dados do ciclo.
   function comecar(nomeFase, alvo, extras) {
     setFim(alvo);
     setRestante(alvo - Date.now());
@@ -70,7 +70,7 @@ export default function useSessaoTimer() {
     salva.criar({ nome: nomeFase, fim: alvo, ...extras });
   }
 
-  // primeiro foco, com os dados já validados (em minutos)
+  // Primeiro foco, com dados já validados (em minutos).
   function iniciar({ objetivo: novoObjetivo, foco, pausa }) {
     setObjetivo(novoObjetivo);
     setFocoMin(foco);
@@ -84,7 +84,7 @@ export default function useSessaoTimer() {
     });
   }
 
-  // foco -> descanso -> foco... A sessão nova substitui a antiga.
+  // foco -> descanso -> foco...
   function alternarFase() {
     const proximaEmPausa = !emPausa;
     const minutos = proximaEmPausa ? pausaDepois : focoMin;
@@ -99,7 +99,7 @@ export default function useSessaoTimer() {
     });
   }
 
-  // fase acabou: com descanso troca sozinho, sem descanso (0 min) fica "Concluído"
+  // Ao fim da fase, alterna sozinho se houver descanso; sem descanso (0 min), fica "Concluído".
   useEffect(() => {
     if (!finalizado || !iniciado || pausaDepois <= 0 || transicaoRef.current) return;
     transicaoRef.current = true;
@@ -108,7 +108,7 @@ export default function useSessaoTimer() {
   }, [finalizado, iniciado, pausaDepois]);
 
   function pausar() {
-    // recalcula na hora, senão perde até 1s
+    // recalcula agora para não perder até 1s
     const falta = Math.max(0, fim - Date.now());
     setRestante(falta);
     setPausado(true);
@@ -122,7 +122,6 @@ export default function useSessaoTimer() {
     salva.atualizar({ pausado: false, fim: novoFim });
   }
 
-  // apaga a sessão e zera tudo
   function encerrar() {
     salva.apagar();
 
