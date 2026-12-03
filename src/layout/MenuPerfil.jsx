@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { LogOut, Settings, User as UserIcon } from 'lucide-react';
+import { ChevronDown, LogOut, Settings, User as UserIcon } from 'lucide-react';
 import Avatar from '../ui/Avatar';
 import { nomeDe } from '../utils/usuario';
 
@@ -49,15 +49,9 @@ export default function MenuPerfil({ user, visitante, onSair }) {
           <p className="text-xs font-semibold text-slate-800">{nomeDe(user)}</p>
           {user?.role && <p className="text-[11px] text-slate-500">{user.role}</p>}
         </div>
-        <svg
-          viewBox="0 0 20 20"
+        <ChevronDown
           className={`h-3.5 w-3.5 text-slate-500 transition-transform ${aberto ? 'rotate-180' : ''}`}
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-        >
-          <path d="M5 8l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
+        />
       </button>
 
       {aberto && (

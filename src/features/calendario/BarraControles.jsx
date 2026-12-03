@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { Maximize2 } from 'lucide-react';
 import { VIEWS } from './config';
 
 // Botão quadrado com um símbolo (setas). Com "className" dá pra esconder no celular.
@@ -93,9 +94,7 @@ export default function BarraControles({ controller, dataIr, onIrParaData, onHoj
         <div className="ml-auto flex items-center gap-2">
           {!expandido && (
             <Link to="/calendario" className={`inline-flex items-center gap-1.5 ${botaoClaro}`}>
-              <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-                <path d="M12 3h5v5M8 17H3v-5M17 3l-6 6M3 17l6-6" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
+              <Maximize2 className="h-4 w-4" strokeWidth={1.8} />
               Expandir
             </Link>
           )}

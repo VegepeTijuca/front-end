@@ -101,6 +101,7 @@ export default function Calendario({ expandido = false, onMudou }) {
             editable
             eventDurationEditable={false}
             fixedWeekCount={false}
+            
             // expandido: mostra quantos eventos couberem no dia e o resto vira "+ mais"
             dayMaxEvents={expandido ? true : 3}
             height={expandido ? altura : 'auto'}

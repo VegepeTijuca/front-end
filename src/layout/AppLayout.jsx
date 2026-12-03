@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
+import { Menu } from 'lucide-react';
 import Navbar from './Navbar';
 import MenuPerfil from './MenuPerfil';
 import TourInicial from './TourInicial';
@@ -52,9 +53,7 @@ export default function AppLayout() {
             aria-controls="navegacao-lateral"
             className="grid h-9 w-9 place-items-center rounded-lg text-navy hover:bg-slate-200/60 lg:hidden"
           >
-            <svg viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
-            </svg>
+            <Menu className="h-5 w-5" />
           </button>
 
           <MenuPerfil user={user} visitante={visitante} onSair={sairDaConta} />

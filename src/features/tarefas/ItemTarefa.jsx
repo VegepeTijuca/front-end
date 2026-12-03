@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import { BotaoIcone } from '../../ui/Icones';
 
 // Uma linha da lista: caixa de marcar, nome e botão de excluir.
@@ -25,11 +26,7 @@ export default function ItemTarefa({ tarefa, indice, onAtualizar, onRemover }) {
           tarefa.done ? 'border-brand bg-brand text-white' : 'border-slate-400 bg-white'
         }`}
       >
-        {tarefa.done && (
-          <svg viewBox="0 0 20 20" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2.5">
-            <path d="M4 10.5l4 4 8-9" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        )}
+        {tarefa.done && <Check className="h-4 w-4" strokeWidth={2.5} />}
       </button>
 
       {/* texto riscado e apagado quando concluída */}

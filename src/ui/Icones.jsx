@@ -1,22 +1,7 @@
-// Ícones de ação (lápis e lixeira) e o botão quadrado que os usa.
+import { Pencil, Trash2 } from 'lucide-react';
+
+// Botão quadrado de ação (editar e excluir).
 // O texto fica em aria-label e title: leitor de tela lê, o mouse mostra a dica.
-
-export function IconeEditar({ className = 'h-[18px] w-[18px]' }) {
-  return (
-    <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M13.5 3.5l3 3L7 16H4v-3l9.5-9.5z" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M12 5l3 3" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-export function IconeExcluir({ className = 'h-[18px] w-[18px]' }) {
-  return (
-    <svg viewBox="0 0 20 20" className={className} fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-      <path d="M4 6h12M8 6V4h4v2M6 6l1 10h6l1-10M9 9v4M11 9v4" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 const base =
   'grid h-9 w-9 shrink-0 place-items-center rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-60';
@@ -28,7 +13,7 @@ const variantes = {
 
 // tipo: 'editar' | 'excluir'. "rotulo" é o texto acessível (ex.: 'Editar "Cálculo"').
 export function BotaoIcone({ tipo, rotulo, dica, className = '', ...resto }) {
-  const Icone = tipo === 'editar' ? IconeEditar : IconeExcluir;
+  const Icone = tipo === 'editar' ? Pencil : Trash2;
   return (
     <button
       type="button"
@@ -37,7 +22,7 @@ export function BotaoIcone({ tipo, rotulo, dica, className = '', ...resto }) {
       className={`${base} ${variantes[tipo]} ${className}`}
       {...resto}
     >
-      <Icone />
+      <Icone className="h-4.5 w-4.5" strokeWidth={1.8} />
     </button>
   );
 }

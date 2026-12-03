@@ -76,11 +76,11 @@ export default function Aparencia() {
             role="radio"
             aria-checked={ativa}
             onClick={() => definir(valor)}
-            className={`overflow-hidden rounded-2xl border bg-white text-left outline-none transition focus-visible:ring-4 focus-visible:ring-brand/20 ${
-              ativa ? 'border-brand ring-2 ring-brand/20' : 'border-slate-200 hover:border-brand/50'
+            className={`flex h-full flex-col overflow-hidden rounded-2xl border bg-white text-left outline-none transition focus-visible:ring-4 focus-visible:ring-brand/20 ${
+              ativa ? 'border-brand ring-2 ring-inset ring-brand/20' : 'border-slate-200 hover:border-brand/50'
             }`}
           >
-            <div className="border-b border-slate-200">
+            <div className="w-full shrink-0 border-b border-slate-200">
               <Miniatura tema={valor} />
             </div>
             <div className="flex items-start gap-3 p-4">
@@ -89,11 +89,14 @@ export default function Aparencia() {
                 <span className="block font-semibold text-slate-900">{nome}</span>
                 <span className="mt-0.5 block text-sm text-slate-500">{texto}</span>
               </span>
-              {ativa && (
-                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-white">
-                  <Check className="h-4 w-4" aria-hidden="true" />
-                </span>
-              )}
+              <span
+                className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-white ${
+                  ativa ? '' : 'invisible'
+                }`}
+                aria-hidden="true"
+              >
+                <Check className="h-4 w-4" />
+              </span>
             </div>
           </button>
         );
