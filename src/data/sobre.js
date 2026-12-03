@@ -11,6 +11,7 @@ export const HISTORIA = {
 
 export const NOME = {
   eyebrow: 'Por trás do nome...',
+  
   // Letras do nome: cada uma é a inicial de uma pessoa do projeto
   letras: ['C', 'L', 'Ʌ', 'S', 'S'],
   texto:
