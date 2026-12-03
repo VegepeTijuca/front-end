@@ -124,10 +124,53 @@ html [data-tema='escuro'] {
   --tema-link: #7fb2f0; /* no lugar de text-brand */
   --tema-borda-destaque: #4d93e0; /* no lugar de border-brand */
   --tema-destaque: #9db0ff; /* no lugar de text-accent (azul das páginas públicas/Sobre) */
+}
 
-  /* o calendário usa o fundo dos cartões, não o preto do tema dele */
+/* Calendário no escuro: o tema dele usa fundo preto, aqui usamos o dos cartões (--color-white no escuro). */
+html [data-color-scheme='dark'] {
   --fc-monarch-background: var(--color-white);
   --fc-monarch-popover: var(--color-white);
+}
+/* O popover "+ mais" é montado direto no <body>, fora do data-tema, onde --color-white ainda é o branco do
+   Tailwind. Por isso ele usa a cor do cartão escuro escrita por extenso (mesmo valor de --color-white acima). */
+html [role='dialog'][data-date][data-color-scheme='dark'] {
+  --fc-monarch-background: #131c2e;
+  --fc-monarch-popover: #131c2e;
+}
+
+/* Popover "+ mais" do calendário (também montado no <body>): cantos e sombra no estilo dos cartões.
+   Entra com um fade e um leve "subir e crescer"; os eventos aparecem em seguida, um depois do outro. */
+[role='dialog'][data-date] {
+  overflow: hidden;
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgb(15 23 42 / 22%);
+  transform-origin: 50% 0;
+  animation: popover-entra 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[role='dialog'][data-date] [role='listitem'] {
+  animation: popover-item-entra 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 35ms + 60ms);
+}
+[role='dialog'][data-date] [role='listitem']:nth-child(1) { --i: 0; }
+[role='dialog'][data-date] [role='listitem']:nth-child(2) { --i: 1; }
+[role='dialog'][data-date] [role='listitem']:nth-child(3) { --i: 2; }
+[role='dialog'][data-date] [role='listitem']:nth-child(4) { --i: 3; }
+[role='dialog'][data-date] [role='listitem']:nth-child(5) { --i: 4; }
+[role='dialog'][data-date] [role='listitem']:nth-child(6) { --i: 5; }
+[role='dialog'][data-date] [role='listitem']:nth-child(n + 7) { --i: 6; } /* o resto entra junto com o 7º */
+@keyframes popover-entra {
+  from { opacity: 0; transform: translateY(8px) scale(0.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes popover-item-entra {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  [role='dialog'][data-date],
+  [role='dialog'][data-date] [role='listitem'] {
+    animation: none;
+  }
 }
 
 /* O menu lateral é azul-marinho nos dois temas: volta aos valores originais do Tailwind. */

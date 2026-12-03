@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react';
 import FullCalendar, { useCalendarController } from '@fullcalendar/react';
 
-// estilo CSS do FullCalendar
+// CSS do FullCalendar
 import '@fullcalendar/react/skeleton.css'; // base, sempre necessário
 import '@fullcalendar/react/themes/monarch/theme.css';
 import '@fullcalendar/react/themes/monarch/palettes/purple.css';
@@ -93,6 +93,7 @@ export default function Calendario({ expandido = false, onMudou }) {
             controller={controller}
             plugins={PLUGINS}
             locale={LOCALE}
+            colorScheme={escuro ? 'dark' : 'light'} // também vale para o popover "+ mais", que fica fora do app
             initialView={initialView}
             headerToolbar={false}
             navLinks
